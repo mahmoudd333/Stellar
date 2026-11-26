@@ -1,50 +1,66 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CategorySection from "./components/CategorySection";
 import ProductCard from "./components/ProductCard";
-import { categories, products } from "./data/products";
+import { categories } from "./data/products";
+import { getProducts } from "./services/api";
 import "./App.css";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [cart, setCart] = useState([]);
-  const [notice, setNotice] = useState("");
+  const [cartCount, setCartCount] = useState(0);
 
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const matchesCategory =
-        activeCategory === "All" || product.category === activeCategory;
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
-      const query = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !query ||
-        product.name.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query);
+  useEffect(() => {
+    let isMounted = true;
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, searchQuery]);
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
 
-  function addToCart(product) {
-    setCart((currentCart) => [...currentCart, product]);
-    setNotice(`${product.name} added to your bag`);
-    window.setTimeout(() => setNotice(""), 2500);
-  }
+        const data = await getProducts({
+          search: searchQuery,
+          category: activeCategory,
+        });
 
-  function selectCategory(category) {
-    setActiveCategory(category);
-    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
-  }
+        if (isMounted) {
+          setProducts(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || "Unable to load products.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchProducts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [searchQuery, activeCategory, reloadKey]);
+
+  const handleAddToCart = () => {
+    setCartCount((currentCount) => currentCount + 1);
+  };
 
   return (
-    <>
+    <div className="app">
       <Navbar
-        cartCount={cart.length}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        setSearchQuery={setSearchQuery}
+        cartCount={cartCount}
       />
 
       <main>
@@ -52,90 +68,77 @@ function App() {
 
         <CategorySection
           categories={categories}
-          onSelectCategory={selectCategory}
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
         />
 
-        <section className="section products-section" id="products">
-          <div className="section-heading">
+        <section className="products-section" id="products">
+          <div className="products-heading">
             <div>
-              <span className="eyebrow">OUR SELECTION</span>
-              <h2>Find your next favorite</h2>
+              <span className="section-label">OUR COLLECTION</span>
+              <h2>Explore our products</h2>
+              <p>Find something you'll love.</p>
             </div>
+
             <span className="product-count">
-              {filteredProducts.length} products
+              {products.length} products
             </span>
           </div>
 
-          <div className="filter-bar">
-            {["All", ...categories.map((category) => category.name), "Accessories"].map((category) => (
+          {loading ? (
+            <div className="products-message">
+              <div className="loading-spinner"></div>
+              <p>Loading products...</p>
+            </div>
+          ) : error ? (
+            <div className="products-message error-message">
+              <h3>Something went wrong</h3>
+              <p>{error}</p>
               <button
-                key={category}
-                className={`filter-button ${activeCategory === category ? "active" : ""}`}
-                onClick={() => setActiveCategory(category)}
+                className="retry-button"
+                onClick={() => setReloadKey((current) => current + 1)}
               >
-                {category}
+                Try again
               </button>
-            ))}
-          </div>
-
-          {filteredProducts.length > 0 ? (
-            <div className="product-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={addToCart}
-                />
-              ))}
+            </div>
+          ) : products.length === 0 ? (
+            <div className="products-message">
+              <h3>No products found</h3>
+              <p>Try changing your search or selecting another category.</p>
             </div>
           ) : (
-            <div className="empty-results">
-              <h3>No products found</h3>
-              <p>Try another search or choose a different category.</p>
-              <button
-                className="primary-button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setActiveCategory("All");
-                }}
-              >
-                Clear filters
-              </button>
+            <div className="products-grid">
+              {products.map((product) => (
+                <ProductCard
+                  key={product._id}
+                  product={product}
+                  onAddToCart={handleAddToCart}
+                />
+              ))}
             </div>
           )}
         </section>
 
         <section className="recommendation-banner">
-          <div className="recommendation-icon"><Sparkles size={24} /></div>
           <div>
-            <span className="eyebrow">A SMARTER WAY TO SHOP</span>
-            <h2>Discover products picked for you.</h2>
+            <span className="section-label">DISCOVER MORE</span>
+            <h2>Shopping made smarter.</h2>
             <p>
-              Stellar's intelligent recommendations will help you find
-              products that match your interests.
+              Discover products that match your interests with personalized
+              recommendations.
             </p>
           </div>
-          <a href="#products" className="banner-link">
-            Explore products <ArrowRight size={18} />
-          </a>
         </section>
       </main>
 
-      <footer className="footer" id="about">
-        <a href="#home" className="brand footer-brand">
-          <span className="brand-mark">S</span>
-          <span>STELLAR</span>
-        </a>
-        <p>Discover more. Live better.</p>
-        <span>© {new Date().getFullYear()} Stellar. All rights reserved.</span>
-      </footer>
-
-      {notice && (
-        <div className="toast" role="status">
-          <Check size={18} /> {notice}
+      <footer className="footer">
+        <div className="footer-content">
+          <h2>Stellar</h2>
+          <p>Your destination for everyday essentials and more.</p>
+          <span>© {new Date().getFullYear()} Stellar. All rights reserved.</span>
         </div>
-      )}
-    </>
+      </footer>
+    </div>
   );
 }
 

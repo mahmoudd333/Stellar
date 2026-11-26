@@ -760,3 +760,30 @@
     gap: 10px;
   }
 }
+
+.products-message {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e4ebf8;
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: stellar-spin 0.8s linear infinite;
+}
+
+@keyframes stellar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
