@@ -4,6 +4,17 @@ import { useState } from "react";
 export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleSearchKeyDown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+
+      document.getElementById("products")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
     <header className="navbar">
       <div className="navbar-inner">
@@ -27,6 +38,7 @@ export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
               placeholder="Search products..."
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
+              onKeyDown={handleSearchKeyDown}
             />
           </label>
 
@@ -34,7 +46,10 @@ export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
             <UserRound size={21} />
           </button>
 
-          <button className="icon-button cart-button" aria-label={`Shopping bag, ${cartCount} items`}>
+          <button
+            className="icon-button cart-button"
+            aria-label={`Shopping bag, ${cartCount} items`}
+          >
             <ShoppingBag size={21} />
             {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
           </button>

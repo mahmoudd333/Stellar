@@ -18,7 +18,7 @@ function App() {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
 
     const fetchProducts = async () => {
       try {
@@ -28,17 +28,16 @@ function App() {
         const data = await getProducts({
           search: searchQuery,
           category: activeCategory,
+          signal: controller.signal,
         });
 
-        if (isMounted) {
-          setProducts(data);
-        }
+        setProducts(data);
       } catch (err) {
-        if (isMounted) {
+        if (err.name !== "AbortError") {
           setError(err.message || "Unable to load products.");
         }
       } finally {
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           setLoading(false);
         }
       }
@@ -47,7 +46,7 @@ function App() {
     fetchProducts();
 
     return () => {
-      isMounted = false;
+      controller.abort();
     };
   }, [searchQuery, activeCategory, reloadKey]);
 
@@ -55,12 +54,20 @@ function App() {
     setCartCount((currentCount) => currentCount + 1);
   };
 
+  const handleCategorySelect = (category) => {
+    setActiveCategory(category);
+
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div className="app">
       <Navbar
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
         cartCount={cartCount}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
       <main>
@@ -68,11 +75,10 @@ function App() {
 
         <CategorySection
           categories={categories}
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
+          onSelectCategory={handleCategorySelect}
         />
 
-        <section className="products-section" id="products">
+        <section className="section products-section" id="products">
           <div className="products-heading">
             <div>
               <span className="section-label">OUR COLLECTION</span>
@@ -85,6 +91,38 @@ function App() {
             </span>
           </div>
 
+          <div className="filter-bar">
+            <button
+              className={`filter-button ${
+                activeCategory === "All" ? "active" : ""
+              }`}
+              onClick={() => setActiveCategory("All")}
+            >
+              All
+            </button>
+
+            {categories.map((category) => (
+              <button
+                key={category.name}
+                className={`filter-button ${
+                  activeCategory === category.name ? "active" : ""
+                }`}
+                onClick={() => setActiveCategory(category.name)}
+              >
+                {category.name}
+              </button>
+            ))}
+
+            <button
+              className={`filter-button ${
+                activeCategory === "Accessories" ? "active" : ""
+              }`}
+              onClick={() => setActiveCategory("Accessories")}
+            >
+              Accessories
+            </button>
+          </div>
+
           {loading ? (
             <div className="products-message">
               <div className="loading-spinner"></div>
@@ -94,6 +132,7 @@ function App() {
             <div className="products-message error-message">
               <h3>Something went wrong</h3>
               <p>{error}</p>
+
               <button
                 className="retry-button"
                 onClick={() => setReloadKey((current) => current + 1)}
@@ -102,12 +141,24 @@ function App() {
               </button>
             </div>
           ) : products.length === 0 ? (
-            <div className="products-message">
+            <div className="empty-results">
               <h3>No products found</h3>
-              <p>Try changing your search or selecting another category.</p>
+              <p>
+                Try changing your search or selecting another category.
+              </p>
+
+              <button
+                className="retry-button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveCategory("All");
+                }}
+              >
+                Clear filters
+              </button>
             </div>
           ) : (
-            <div className="products-grid">
+            <div className="product-grid">
               {products.map((product) => (
                 <ProductCard
                   key={product._id}
@@ -132,11 +183,16 @@ function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer-content">
-          <h2>Stellar</h2>
-          <p>Your destination for everyday essentials and more.</p>
-          <span>© {new Date().getFullYear()} Stellar. All rights reserved.</span>
+        <div className="footer-brand">
+          <span className="brand-mark">S</span>
+          STELLAR
         </div>
+
+        <p>Your destination for everyday essentials and more.</p>
+
+        <span>
+          © {new Date().getFullYear()} Stellar. All rights reserved.
+        </span>
       </footer>
     </div>
   );
