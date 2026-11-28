@@ -1,8 +1,23 @@
-import { Search, ShoppingBag, UserRound, Menu, X } from "lucide-react";
+import {
+  Search,
+  ShoppingBag,
+  UserRound,
+  Menu,
+  X,
+  LogOut,
+} from "lucide-react";
 import { useState } from "react";
 
-export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
+export default function Navbar({
+  cartCount,
+  searchQuery,
+  onSearchChange,
+  user,
+  onAccountClick,
+  onLogout,
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const handleSearchKeyDown = (event) => {
     if (event.key === "Enter") {
@@ -12,6 +27,14 @@ export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
         behavior: "smooth",
         block: "start",
       });
+    }
+  };
+
+  const handleAccountClick = () => {
+    if (user) {
+      setAccountMenuOpen((current) => !current);
+    } else {
+      onAccountClick();
     }
   };
 
@@ -42,16 +65,42 @@ export default function Navbar({ cartCount, searchQuery, onSearchChange }) {
             />
           </label>
 
-          <button className="icon-button" aria-label="Account">
-            <UserRound size={21} />
-          </button>
+          <div className="account-wrapper">
+            <button
+              className="icon-button"
+              aria-label="Account"
+              aria-expanded={accountMenuOpen}
+              onClick={handleAccountClick}
+            >
+              <UserRound size={21} />
+            </button>
+
+            {user && accountMenuOpen && (
+              <div className="account-dropdown">
+                <strong>{user.name}</strong>
+                <span>{user.email}</span>
+
+                <button
+                  onClick={() => {
+                    setAccountMenuOpen(false);
+                    onLogout();
+                  }}
+                >
+                  <LogOut size={16} />
+                  Sign out
+                </button>
+              </div>
+            )}
+          </div>
 
           <button
             className="icon-button cart-button"
             aria-label={`Shopping bag, ${cartCount} items`}
           >
             <ShoppingBag size={21} />
-            {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+            {cartCount > 0 && (
+              <span className="cart-count">{cartCount}</span>
+            )}
           </button>
 
           <button

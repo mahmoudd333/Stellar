@@ -3,8 +3,9 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CategorySection from "./components/CategorySection";
 import ProductCard from "./components/ProductCard";
+import AuthModal from "./components/AuthModal";
 import { categories } from "./data/products";
-import { getProducts } from "./services/api";
+import { getProducts, getCurrentUser, logoutUser } from "./services/api";
 import "./App.css";
 
 function App() {
@@ -16,6 +17,10 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -50,6 +55,32 @@ function App() {
     };
   }, [searchQuery, activeCategory, reloadKey]);
 
+  useEffect(() => {
+    let isMounted = true;
+
+    const checkSession = async () => {
+      try {
+        const currentUser = await getCurrentUser();
+
+        if (isMounted) {
+          setUser(currentUser);
+        }
+      } catch (err) {
+        console.error("Unable to restore customer session:", err);
+      } finally {
+        if (isMounted) {
+          setAuthLoading(false);
+        }
+      }
+    };
+
+    checkSession();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleAddToCart = () => {
     setCartCount((currentCount) => currentCount + 1);
   };
@@ -62,12 +93,29 @@ function App() {
     });
   };
 
+  const handleAuthenticated = (authenticatedUser) => {
+    setUser(authenticatedUser);
+    setShowAuthModal(false);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
+  };
+
   return (
     <div className="app">
       <Navbar
         cartCount={cartCount}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        user={user}
+        onAccountClick={() => setShowAuthModal(true)}
+        onLogout={handleLogout}
       />
 
       <main>
@@ -194,6 +242,13 @@ function App() {
           © {new Date().getFullYear()} Stellar. All rights reserved.
         </span>
       </footer>
+
+      {showAuthModal && (
+        <AuthModal
+          onClose={() => setShowAuthModal(false)}
+          onAuthenticated={handleAuthenticated}
+        />
+      )}
     </div>
   );
 }

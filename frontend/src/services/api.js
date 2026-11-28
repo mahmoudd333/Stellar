@@ -1,5 +1,32 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+async function authRequest(endpoint, options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const { headers, ...rest } = options;
+
+  const response = await fetch(`${API_BASE_URL}/auth/${endpoint}`, {
+    ...rest,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...headers,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const error = new Error(data.message || "Authentication failed.");
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
+}
+
 export async function getProducts({
   search = "",
   category = "All",
@@ -34,4 +61,40 @@ export async function getProducts({
   }
 
   return data.products;
+}
+
+export async function registerUser(userData) {
+  return authRequest("register", {
+    method: "POST",
+    body: JSON.stringify(userData),
+  });
+}
+
+export async function loginUser(credentials) {
+  return authRequest("login", {
+    method: "POST",
+    body: JSON.stringify(credentials),
+  });
+}
+
+export async function getCurrentUser() {
+  try {
+    const data = await authRequest("me", {
+      method: "GET",
+    });
+
+    return data.user;
+  } catch (error) {
+    if (error.status === 401) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
+export async function logoutUser() {
+  return authRequest("logout", {
+    method: "POST",
+  });
 }
