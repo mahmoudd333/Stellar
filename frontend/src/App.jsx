@@ -6,6 +6,7 @@ import ProductCard from "./components/ProductCard";
 import AuthModal from "./components/AuthModal";
 import CartDrawer from "./components/CartDrawer";
 import { categories } from "./data/products";
+import CheckoutModal from "./components/CheckoutModal";
 import {
   getProducts,
   getCurrentUser,
@@ -15,6 +16,7 @@ import {
   updateCartItem,
   removeCartItem,
   mergeGuestCart,
+  createOrder,
 } from "./services/api";
 import {
   getGuestCart,
@@ -44,6 +46,11 @@ function App() {
   const [cartLoading, setCartLoading] = useState(false);
   const [cartError, setCartError] = useState("");
   const [guestProducts, setGuestProducts] = useState([]);
+
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  const [orderConfirmation, setOrderConfirmation] = useState(null);
 
   const cartCount = useMemo(
     () => cartItems.reduce((total, item) => total + item.quantity, 0),
@@ -287,6 +294,49 @@ function App() {
       console.error("Logout failed:", err);
     }
   };
+  const handleCheckoutClick = () => {
+  if (!user) {
+    setCartOpen(false);
+    setShowAuthModal(true);
+    return;
+  }
+
+  if (cartItems.length === 0) {
+    setCartError("Your cart is empty.");
+    return;
+  }
+
+  setCartError("");
+  setCheckoutError("");
+  setCartOpen(false);
+  setCheckoutOpen(true);
+};
+
+const handlePlaceOrder = async (shippingAddress) => {
+  setCheckoutLoading(true);
+  setCheckoutError("");
+
+  try {
+    const order = await createOrder({
+      shippingAddress,
+      paymentMethod: "cash_on_delivery",
+    });
+
+    setCartItems([]);
+    clearGuestCart();
+    setCheckoutOpen(false);
+    setOrderConfirmation(order);
+
+    // Refresh the product list so updated stock is reflected.
+    setReloadKey((current) => current + 1);
+  } catch (err) {
+    setCheckoutError(
+      err.message || "Unable to place your order. Please try again."
+    );
+  } finally {
+    setCheckoutLoading(false);
+  }
+};
 
   const handleCategorySelect = (category) => {
     setActiveCategory(category);
@@ -445,7 +495,28 @@ function App() {
         onClose={() => setCartOpen(false)}
         onUpdateQuantity={handleUpdateQuantity}
         onRemove={handleRemoveFromCart}
+        onCheckout={handleCheckoutClick}
       />
+      {checkoutOpen && (
+  <CheckoutModal
+    subtotal={cartSubtotal}
+    loading={checkoutLoading}
+    error={checkoutError}
+    onClose={() => {
+      setCheckoutOpen(false);
+      setCheckoutError("");
+    }}
+    onSubmit={handlePlaceOrder}
+  />
+)}
+
+{orderConfirmation && (
+  <CheckoutModal
+    subtotal={orderConfirmation.subtotal}
+    order={orderConfirmation}
+    onClose={() => setOrderConfirmation(null)}
+  />
+)}
 
       {cartError && (
         <div className="toast cart-error-toast" role="alert">

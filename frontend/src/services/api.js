@@ -162,3 +162,47 @@ export async function mergeGuestCart(items) {
     body: JSON.stringify({ items }),
   });
 }
+
+async function orderRequest(endpoint = "", options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const { headers, ...rest } = options;
+
+  const response = await fetch(`${API_BASE_URL}/orders${endpoint}`, {
+    ...rest,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...headers,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const error = new Error(data.message || "Order request failed.");
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
+}
+
+export async function createOrder(orderData) {
+  const data = await orderRequest("", {
+    method: "POST",
+    body: JSON.stringify(orderData),
+  });
+
+  return data.order;
+}
+
+export async function getMyOrders() {
+  const data = await orderRequest("/my-orders", {
+    method: "GET",
+  });
+
+  return data.orders;
+}

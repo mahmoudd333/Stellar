@@ -7,6 +7,7 @@ export default function CartDrawer({
   onClose,
   onUpdateQuantity,
   onRemove,
+  onCheckout,
 }) {
   if (!open) return null;
 
@@ -127,11 +128,10 @@ export default function CartDrawer({
 
               <button
                 className="cart-checkout-button"
-                disabled
-                title="Checkout will be available in the next phase."
+                 onClick={onCheckout}
               >
-                Checkout — Coming soon
-              </button>
+                Proceed to checkout      
+            </button>
 
               <button className="cart-continue" onClick={onClose}>
                 Continue shopping

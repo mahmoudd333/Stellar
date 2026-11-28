@@ -1330,3 +1330,250 @@
     height: 105px;
   }
 }
+
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(15, 27, 47, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.checkout-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  position: relative;
+  padding: 34px;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+}
+
+.checkout-modal > h2 {
+  margin: 9px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+
+.checkout-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f7fa;
+  color: var(--navy);
+}
+
+.checkout-description {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.checkout-form label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #46536a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.checkout-form input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  background: #fbfcfe;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.checkout-form input:focus {
+  border-color: #9db9f0;
+  background: white;
+}
+
+.checkout-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.checkout-payment {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8faff;
+}
+
+.checkout-payment span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.checkout-payment strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.checkout-payment p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.checkout-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-totals > div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.checkout-totals strong {
+  color: var(--navy);
+}
+
+.checkout-totals .checkout-grand-total {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkout-grand-total strong {
+  font-size: 18px;
+}
+
+.checkout-submit {
+  min-height: 49px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-submit:hover {
+  background: var(--blue-dark);
+}
+
+.checkout-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-error {
+  margin: 0;
+  padding: 11px;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: #bd3434;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.order-success {
+  padding: 25px 0 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.order-success > svg {
+  margin-bottom: 20px;
+  color: #23966b;
+}
+
+.order-success h2 {
+  margin: 12px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+}
+
+.order-success > p {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.order-number,
+.order-success-total {
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 7px;
+  background: #f5f7fa;
+  font-size: 12px;
+}
+
+.order-number span,
+.order-success-total span {
+  color: var(--muted);
+}
+
+.order-number strong,
+.order-success-total strong {
+  color: var(--navy);
+}
+
+.order-success .payment-note {
+  margin: 16px 0 22px;
+}
+
+@media (max-width: 520px) {
+  .checkout-modal {
+    padding: 28px 21px;
+  }
+
+  .checkout-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .order-number,
+  .order-success-total {
+    flex-direction: column;
+    gap: 7px;
+    text-align: left;
+  }
+}
