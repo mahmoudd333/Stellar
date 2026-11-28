@@ -12,6 +12,7 @@ export default function Navbar({
   cartCount,
   searchQuery,
   onSearchChange,
+  onSearchSubmit,
   user,
   onAccountClick,
   onLogout,
@@ -21,15 +22,19 @@ export default function Navbar({
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const handleSearchKeyDown = (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
+  if (event.key === "Enter") {
+    event.preventDefault();
 
-      document.getElementById("products")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+    if (searchQuery.trim()) {
+      onSearchSubmit?.(searchQuery.trim());
     }
-  };
+
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+};
 
   const handleAccountClick = () => {
     if (user) {

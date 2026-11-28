@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CategorySection from "./components/CategorySection";
@@ -7,6 +7,7 @@ import AuthModal from "./components/AuthModal";
 import CartDrawer from "./components/CartDrawer";
 import { categories } from "./data/products";
 import CheckoutModal from "./components/CheckoutModal";
+import { trackBehaviorEvent } from "./services/behaviorTracking";
 import {
   getProducts,
   getCurrentUser,
@@ -170,6 +171,20 @@ function App() {
     loadGuestProducts();
   }, [user, authLoading]);
 
+    const handleProductView = useCallback((product) => {
+    trackBehaviorEvent({
+    eventType: "product_view",
+    productId: product._id,
+    });
+    }, []);
+
+   const handleSearchSubmit = useCallback((query) => {
+    trackBehaviorEvent({
+    eventType: "search",
+    searchQuery: query,
+    });
+    }, []);
+
   const handleAddToCart = async (product) => {
     setCartError("");
 
@@ -197,6 +212,11 @@ function App() {
 
         setCartItems(updatedItems);
       }
+
+      await trackBehaviorEvent({
+  eventType: "add_to_cart",
+  productId: product._id,
+    });
 
       setCartOpen(true);
     } catch (err) {
@@ -356,6 +376,7 @@ const handlePlaceOrder = async (shippingAddress) => {
         onAccountClick={() => setShowAuthModal(true)}
         onLogout={handleLogout}
         onCartClick={() => setCartOpen(true)}
+        onSearchSubmit={handleSearchSubmit}
       />
 
       <main>
@@ -450,6 +471,7 @@ const handlePlaceOrder = async (shippingAddress) => {
                   key={product._id}
                   product={product}
                   onAddToCart={handleAddToCart}
+                  onView={handleProductView}
                 />
               ))}
             </div>

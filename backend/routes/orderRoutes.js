@@ -5,6 +5,7 @@ const crypto = require("node:crypto");
 const Order = require("../models/Order");
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
+const BehaviorEvent = require("../models/BehaviorEvent");
 const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -165,10 +166,22 @@ router.post("/", async (req, res, next) => {
         { session }
       );
 
-      createdOrder = orders[0];
+          createdOrder = orders[0];
 
-      cart.items = [];
-      await cart.save({ session });
+
+    const purchaseEvents = orderItems.map((item) => ({
+    eventType: "purchase",
+    user: req.user._id,
+    sessionId: "account-purchase",
+    product: item.product,
+    order: createdOrder._id,
+    }));
+
+        await BehaviorEvent.create(purchaseEvents, { session });
+
+
+       cart.items = [];
+       await cart.save({ session });
     });
 
     return res.status(201).json({

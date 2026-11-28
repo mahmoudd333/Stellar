@@ -1,8 +1,45 @@
+import { useEffect, useRef } from "react";
 import { ShoppingBag, Star } from "lucide-react";
 
-export default function ProductCard({ product, onAddToCart }) {
+export default function ProductCard({ product, onAddToCart, onView }) {
+  const cardRef = useRef(null);
+  const hasTrackedView = useRef(false);
+
+  useEffect(() => {
+    const element = cardRef.current;
+
+    if (!element || !onView || hasTrackedView.current) {
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      hasTrackedView.current = true;
+      onView(product);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+
+        if (entry.isIntersecting && !hasTrackedView.current) {
+          hasTrackedView.current = true;
+          onView(product);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.5,
+      }
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [product, onView]);
+
   return (
-    <article className="product-card">
+    <article className="product-card" ref={cardRef}>
       <div className="product-image">
         <img src={product.image} alt={product.name} loading="lazy" />
 
