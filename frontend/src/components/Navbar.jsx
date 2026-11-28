@@ -15,6 +15,7 @@ export default function Navbar({
   user,
   onAccountClick,
   onLogout,
+  onCartClick,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -96,6 +97,7 @@ export default function Navbar({
           <button
             className="icon-button cart-button"
             aria-label={`Shopping bag, ${cartCount} items`}
+            onClick={onCartClick}
           >
             <ShoppingBag size={21} />
             {cartCount > 0 && (

@@ -1,17 +1,34 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CategorySection from "./components/CategorySection";
 import ProductCard from "./components/ProductCard";
 import AuthModal from "./components/AuthModal";
+import CartDrawer from "./components/CartDrawer";
 import { categories } from "./data/products";
-import { getProducts, getCurrentUser, logoutUser } from "./services/api";
+import {
+  getProducts,
+  getCurrentUser,
+  logoutUser,
+  getCart,
+  addCartItem,
+  updateCartItem,
+  removeCartItem,
+  mergeGuestCart,
+} from "./services/api";
+import {
+  getGuestCart,
+  saveGuestCart,
+  clearGuestCart,
+  addGuestCartItem,
+  updateGuestCartItem,
+  removeGuestCartItem,
+} from "./services/cartStorage";
 import "./App.css";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [cartCount, setCartCount] = useState(0);
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,6 +38,26 @@ function App() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [showAuthModal, setShowAuthModal] = useState(false);
+
+  const [cartItems, setCartItems] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartLoading, setCartLoading] = useState(false);
+  const [cartError, setCartError] = useState("");
+  const [guestProducts, setGuestProducts] = useState([]);
+
+  const cartCount = useMemo(
+    () => cartItems.reduce((total, item) => total + item.quantity, 0),
+    [cartItems]
+  );
+
+  const cartSubtotal = useMemo(
+    () =>
+      cartItems.reduce(
+        (total, item) => total + item.product.price * item.quantity,
+        0
+      ),
+    [cartItems]
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -50,39 +87,205 @@ function App() {
 
     fetchProducts();
 
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, [searchQuery, activeCategory, reloadKey]);
 
   useEffect(() => {
     let isMounted = true;
 
-    const checkSession = async () => {
+    const restoreSession = async () => {
       try {
         const currentUser = await getCurrentUser();
 
-        if (isMounted) {
-          setUser(currentUser);
+        if (!isMounted) return;
+
+        setUser(currentUser);
+
+        if (currentUser) {
+          const cart = await getCart();
+
+          if (isMounted) {
+            setCartItems(cart.items);
+          }
+        } else {
+          const guestItems = getGuestCart();
+
+          if (guestItems.length > 0) {
+            const allProducts = await getProducts({});
+            const productMap = new Map(
+              allProducts.map((product) => [product._id, product])
+            );
+
+            const restoredItems = guestItems
+              .map((item) => ({
+                product: productMap.get(item.productId),
+                quantity: item.quantity,
+              }))
+              .filter((item) => item.product);
+
+            if (isMounted) {
+              setCartItems(restoredItems);
+              saveGuestCart(
+                restoredItems.map((item) => ({
+                  productId: item.product._id,
+                  quantity: item.quantity,
+                }))
+              );
+            }
+          }
         }
       } catch (err) {
-        console.error("Unable to restore customer session:", err);
+        console.error("Unable to restore session or cart:", err);
       } finally {
-        if (isMounted) {
-          setAuthLoading(false);
-        }
+        if (isMounted) setAuthLoading(false);
       }
     };
 
-    checkSession();
+    restoreSession();
 
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const handleAddToCart = () => {
-    setCartCount((currentCount) => currentCount + 1);
+  useEffect(() => {
+    if (user || authLoading) return;
+
+    const loadGuestProducts = async () => {
+      try {
+        const allProducts = await getProducts({});
+        setGuestProducts(allProducts);
+      } catch (err) {
+        console.error("Unable to load guest cart products:", err);
+      }
+    };
+
+    loadGuestProducts();
+  }, [user, authLoading]);
+
+  const handleAddToCart = async (product) => {
+    setCartError("");
+
+    try {
+      if (user) {
+        setCartLoading(true);
+        const cart = await addCartItem(product._id);
+        setCartItems(cart.items);
+      } else {
+        addGuestCartItem(product);
+        const guestCart = getGuestCart();
+
+        const updatedItems = guestCart
+          .map((item) => ({
+            product: product._id === item.productId
+              ? product
+              : guestProducts.find(
+                  (entry) => entry._id === item.productId
+                ) || products.find(
+                  (entry) => entry._id === item.productId
+                ),
+            quantity: item.quantity,
+          }))
+          .filter((item) => item.product);
+
+        setCartItems(updatedItems);
+      }
+
+      setCartOpen(true);
+    } catch (err) {
+      setCartError(err.message || "Unable to add this product.");
+    } finally {
+      setCartLoading(false);
+    }
+  };
+
+  const handleUpdateQuantity = async (product, quantity) => {
+    setCartError("");
+
+    try {
+      if (quantity < 1) return;
+
+      if (user) {
+        const cart = await updateCartItem(product._id, quantity);
+        setCartItems(cart.items);
+      } else {
+        updateGuestCartItem(product, quantity);
+        setCartItems((currentItems) =>
+          currentItems.map((item) =>
+            item.product._id === product._id
+              ? { ...item, quantity }
+              : item
+          )
+        );
+      }
+    } catch (err) {
+      setCartError(err.message || "Unable to update the quantity.");
+    }
+  };
+
+  const handleRemoveFromCart = async (productId) => {
+    setCartError("");
+
+    try {
+      if (user) {
+        const cart = await removeCartItem(productId);
+        setCartItems(cart.items);
+      } else {
+        removeGuestCartItem(productId);
+        setCartItems((currentItems) =>
+          currentItems.filter(
+            (item) => item.product._id !== productId
+          )
+        );
+      }
+    } catch (err) {
+      setCartError(err.message || "Unable to remove this product.");
+    }
+  };
+
+  const handleAuthenticated = async (authenticatedUser) => {
+    try {
+      const guestItems = getGuestCart();
+
+      let cart;
+
+      if (guestItems.length > 0) {
+        cart = await mergeGuestCart(guestItems);
+        clearGuestCart();
+      } else {
+        cart = await getCart();
+      }
+
+      setCartItems(cart.items);
+      setUser(authenticatedUser);
+      setShowAuthModal(false);
+    } catch (err) {
+      setCartError(
+        err.message || "Signed in, but we could not load your cart."
+      );
+      setUser(authenticatedUser);
+      setShowAuthModal(false);
+
+      try {
+        const cart = await getCart();
+        setCartItems(cart.items);
+        clearGuestCart();
+      } catch (cartErr) {
+        console.error("Unable to load account cart:", cartErr);
+      }
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+      setCartItems([]);
+      clearGuestCart();
+      setCartOpen(false);
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
   };
 
   const handleCategorySelect = (category) => {
@@ -91,20 +294,6 @@ function App() {
     document.getElementById("products")?.scrollIntoView({
       behavior: "smooth",
     });
-  };
-
-  const handleAuthenticated = (authenticatedUser) => {
-    setUser(authenticatedUser);
-    setShowAuthModal(false);
-  };
-
-  const handleLogout = async () => {
-    try {
-      await logoutUser();
-      setUser(null);
-    } catch (err) {
-      console.error("Logout failed:", err);
-    }
   };
 
   return (
@@ -116,6 +305,7 @@ function App() {
         user={user}
         onAccountClick={() => setShowAuthModal(true)}
         onLogout={handleLogout}
+        onCartClick={() => setCartOpen(true)}
       />
 
       <main>
@@ -180,7 +370,6 @@ function App() {
             <div className="products-message error-message">
               <h3>Something went wrong</h3>
               <p>{error}</p>
-
               <button
                 className="retry-button"
                 onClick={() => setReloadKey((current) => current + 1)}
@@ -194,7 +383,6 @@ function App() {
               <p>
                 Try changing your search or selecting another category.
               </p>
-
               <button
                 className="retry-button"
                 onClick={() => {
@@ -248,6 +436,33 @@ function App() {
           onClose={() => setShowAuthModal(false)}
           onAuthenticated={handleAuthenticated}
         />
+      )}
+
+      <CartDrawer
+        open={cartOpen}
+        items={cartItems}
+        subtotal={cartSubtotal}
+        onClose={() => setCartOpen(false)}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemove={handleRemoveFromCart}
+      />
+
+      {cartError && (
+        <div className="toast cart-error-toast" role="alert">
+          {cartError}
+          <button
+            onClick={() => setCartError("")}
+            aria-label="Dismiss message"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {cartLoading && (
+        <div className="cart-loading-indicator">
+          Updating cart...
+        </div>
       )}
     </div>
   );

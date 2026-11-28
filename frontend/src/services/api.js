@@ -98,3 +98,67 @@ export async function logoutUser() {
     method: "POST",
   });
 }
+
+async function cartRequest(endpoint = "", options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const { headers, ...rest } = options;
+
+  const response = await fetch(`${API_BASE_URL}/cart${endpoint}`, {
+    ...rest,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...headers,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const error = new Error(data.message || "Cart request failed.");
+    error.status = response.status;
+    throw error;
+  }
+
+  return data.cart;
+}
+
+export async function getCart() {
+  return cartRequest();
+}
+
+export async function addCartItem(productId, quantity = 1) {
+  return cartRequest("/items", {
+    method: "POST",
+    body: JSON.stringify({ productId, quantity }),
+  });
+}
+
+export async function updateCartItem(productId, quantity) {
+  return cartRequest(`/items/${productId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ quantity }),
+  });
+}
+
+export async function removeCartItem(productId) {
+  return cartRequest(`/items/${productId}`, {
+    method: "DELETE",
+  });
+}
+
+export async function clearCart() {
+  return cartRequest("", {
+    method: "DELETE",
+  });
+}
+
+export async function mergeGuestCart(items) {
+  return cartRequest("/merge", {
+    method: "POST",
+    body: JSON.stringify({ items }),
+  });
+}
