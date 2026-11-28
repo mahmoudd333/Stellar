@@ -11,12 +11,15 @@ const cookieParser = require("cookie-parser");
 
 const productRoutes = require("./routes/productRoutes");
 const authRoutes = require("./routes/authRoutes");
-
+const cartRoutes = require("./routes/cartRoutes");
 const app = express();
 
 app.use(helmet());
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
+app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/cart", cartRoutes);
 
 const allowedOrigins = (process.env.CLIENT_ORIGINS || "")
   .split(",")
