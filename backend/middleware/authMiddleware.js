@@ -43,4 +43,29 @@ async function protect(req, res, next) {
   }
 }
 
-module.exports = { protect };
+async function optionalProtect(req, res, next) {
+  try {
+    const token = req.cookies?.stellar_token;
+
+    if (!token) {
+      return next();
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await User.findById(decoded.sub).select(
+      "_id name email"
+    );
+
+    if (user) {
+      req.user = user;
+    }
+
+    return next();
+  } catch (error) {
+    // Invalid or expired tokens do not prevent guest browsing.
+    return next();
+  }
+}
+
+module.exports = { protect, optionalProtect };

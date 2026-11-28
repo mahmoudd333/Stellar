@@ -206,3 +206,27 @@ export async function getMyOrders() {
 
   return data.orders;
 }
+
+export async function sendBehaviorEvent(eventData) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/behavior`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(eventData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to record behavior event.");
+  }
+
+  return data;
+}
+
