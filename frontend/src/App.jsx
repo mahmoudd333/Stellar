@@ -8,8 +8,10 @@ import CartDrawer from "./components/CartDrawer";
 import { categories } from "./data/products";
 import CheckoutModal from "./components/CheckoutModal";
 import { trackBehaviorEvent } from "./services/behaviorTracking";
+import ProductDetails from "./components/ProductDetails";
 import {
   getProducts,
+  getProductById,
   getCurrentUser,
   logoutUser,
   getCart,
@@ -52,6 +54,10 @@ function App() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [orderConfirmation, setOrderConfirmation] = useState(null);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [productDetailsLoading, setProductDetailsLoading] = useState(false);
+  const [productDetailsError, setProductDetailsError] = useState("");
 
   const cartCount = useMemo(
     () => cartItems.reduce((total, item) => total + item.quantity, 0),
@@ -171,30 +177,50 @@ function App() {
     loadGuestProducts();
   }, [user, authLoading]);
 
-    const handleProductView = useCallback((product) => {
-    trackBehaviorEvent({
-    eventType: "product_view",
-    productId: product._id,
-    });
-    }, []);
-
    const handleSearchSubmit = useCallback((query) => {
     trackBehaviorEvent({
     eventType: "search",
     searchQuery: query,
     });
     }, []);
+  
+    const handleOpenProduct = async (product) => {
+  setSelectedProduct(null);
+  setProductDetailsError("");
+  setProductDetailsLoading(true);
 
-  const handleAddToCart = async (product) => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  try {
+    const detailedProduct = await getProductById(product._id);
+
+    setSelectedProduct(detailedProduct);
+
+    // Record a view only after the customer intentionally opens
+    // the product and its details have loaded successfully.
+    await trackBehaviorEvent({
+      eventType: "product_view",
+      productId: detailedProduct._id,
+    });
+  } catch (error) {
+    setProductDetailsError(
+      error.message || "Unable to load product details."
+    );
+  } finally {
+    setProductDetailsLoading(false);
+  }
+};
+
+  const handleAddToCart = async (product, quantity = 1) => {
     setCartError("");
 
     try {
       if (user) {
         setCartLoading(true);
-        const cart = await addCartItem(product._id);
+        const cart = await addCartItem(product._id, quantity);
         setCartItems(cart.items);
       } else {
-        addGuestCartItem(product);
+        addGuestCartItem(product, quantity);
         const guestCart = getGuestCart();
 
         const updatedItems = guestCart
@@ -380,115 +406,155 @@ const handlePlaceOrder = async (shippingAddress) => {
       />
 
       <main>
-        <Hero />
+  {productDetailsLoading ? (
+    <div className="products-message">
+      <div className="loading-spinner"></div>
+      <p>Loading product details...</p>
+    </div>
+  ) : productDetailsError ? (
+    <div className="products-message error-message">
+      <h3>Unable to open this product</h3>
+      <p>{productDetailsError}</p>
+      <button
+        className="retry-button"
+        onClick={() => {
+          setProductDetailsError("");
+          setSelectedProduct(null);
+        }}
+      >
+        Back to shopping
+      </button>
+    </div>
+  ) : selectedProduct ? (
+    <ProductDetails
+      product={selectedProduct}
+      relatedProducts={products
+        .filter(
+          (item) =>
+            item.category === selectedProduct.category &&
+            item._id !== selectedProduct._id
+        )
+        .slice(0, 4)}
+      onBack={() => {
+        setSelectedProduct(null);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+      onAddToCart={handleAddToCart}
+      onOpenProduct={handleOpenProduct}
+    />
+  ) : (
+    <>
+      <Hero />
 
-        <CategorySection
-          categories={categories}
-          onSelectCategory={handleCategorySelect}
-        />
+      <CategorySection
+        categories={categories}
+        onSelectCategory={handleCategorySelect}
+      />
 
-        <section className="section products-section" id="products">
-          <div className="products-heading">
-            <div>
-              <span className="section-label">OUR COLLECTION</span>
-              <h2>Explore our products</h2>
-              <p>Find something you'll love.</p>
-            </div>
-
-            <span className="product-count">
-              {products.length} products
-            </span>
-          </div>
-
-          <div className="filter-bar">
-            <button
-              className={`filter-button ${
-                activeCategory === "All" ? "active" : ""
-              }`}
-              onClick={() => setActiveCategory("All")}
-            >
-              All
-            </button>
-
-            {categories.map((category) => (
-              <button
-                key={category.name}
-                className={`filter-button ${
-                  activeCategory === category.name ? "active" : ""
-                }`}
-                onClick={() => setActiveCategory(category.name)}
-              >
-                {category.name}
-              </button>
-            ))}
-
-            <button
-              className={`filter-button ${
-                activeCategory === "Accessories" ? "active" : ""
-              }`}
-              onClick={() => setActiveCategory("Accessories")}
-            >
-              Accessories
-            </button>
-          </div>
-
-          {loading ? (
-            <div className="products-message">
-              <div className="loading-spinner"></div>
-              <p>Loading products...</p>
-            </div>
-          ) : error ? (
-            <div className="products-message error-message">
-              <h3>Something went wrong</h3>
-              <p>{error}</p>
-              <button
-                className="retry-button"
-                onClick={() => setReloadKey((current) => current + 1)}
-              >
-                Try again
-              </button>
-            </div>
-          ) : products.length === 0 ? (
-            <div className="empty-results">
-              <h3>No products found</h3>
-              <p>
-                Try changing your search or selecting another category.
-              </p>
-              <button
-                className="retry-button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setActiveCategory("All");
-                }}
-              >
-                Clear filters
-              </button>
-            </div>
-          ) : (
-            <div className="product-grid">
-              {products.map((product) => (
-                <ProductCard
-                  key={product._id}
-                  product={product}
-                  onAddToCart={handleAddToCart}
-                  onView={handleProductView}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="recommendation-banner">
+      <section className="section products-section" id="products">
+        <div className="products-heading">
           <div>
-            <span className="section-label">DISCOVER MORE</span>
-            <h2>Shopping made smarter.</h2>
-            <p>
-              Discover products that match your interests with personalized
-              recommendations.
-            </p>
+            <span className="section-label">OUR COLLECTION</span>
+            <h2>Explore our products</h2>
+            <p>Find something you'll love.</p>
           </div>
-        </section>
-      </main>
+
+          <span className="product-count">
+            {products.length} products
+          </span>
+        </div>
+
+        <div className="filter-bar">
+          <button
+            className={`filter-button ${
+              activeCategory === "All" ? "active" : ""
+            }`}
+            onClick={() => setActiveCategory("All")}
+          >
+            All
+          </button>
+
+          {categories.map((category) => (
+            <button
+              key={category.name}
+              className={`filter-button ${
+                activeCategory === category.name ? "active" : ""
+              }`}
+              onClick={() => setActiveCategory(category.name)}
+            >
+              {category.name}
+            </button>
+          ))}
+
+          <button
+            className={`filter-button ${
+              activeCategory === "Accessories" ? "active" : ""
+            }`}
+            onClick={() => setActiveCategory("Accessories")}
+          >
+            Accessories
+          </button>
+        </div>
+
+        {loading ? (
+          <div className="products-message">
+            <div className="loading-spinner"></div>
+            <p>Loading products...</p>
+          </div>
+        ) : error ? (
+          <div className="products-message error-message">
+            <h3>Something went wrong</h3>
+            <p>{error}</p>
+            <button
+              className="retry-button"
+              onClick={() => setReloadKey((current) => current + 1)}
+            >
+              Try again
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="empty-results">
+            <h3>No products found</h3>
+            <p>
+              Try changing your search or selecting another category.
+            </p>
+            <button
+              className="retry-button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveCategory("All");
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+                onAddToCart={handleAddToCart}
+                onOpen={handleOpenProduct}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="recommendation-banner">
+        <div>
+          <span className="section-label">DISCOVER MORE</span>
+          <h2>Shopping made smarter.</h2>
+          <p>
+            Discover products that match your interests with personalized
+            recommendations.
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+</main>
 
       <footer className="footer">
         <div className="footer-brand">

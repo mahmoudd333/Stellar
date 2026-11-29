@@ -35,7 +35,7 @@ export async function getProducts({
   if (!API_BASE_URL) {
     throw new Error("The API base URL is not configured.");
   }
-
+  
   const params = new URLSearchParams();
 
   if (search.trim()) {
@@ -62,7 +62,25 @@ export async function getProducts({
 
   return data.products;
 }
+   
+export async function getProductById(productId) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
 
+  const response = await fetch(
+    `${API_BASE_URL}/products/${encodeURIComponent(productId)}`
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to load product details.");
+  }
+
+  return data.product;
+}
+ 
 export async function registerUser(userData) {
   return authRequest("register", {
     method: "POST",
