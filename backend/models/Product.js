@@ -50,6 +50,18 @@ const productSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    colors: {
+      type: [String],
+      default: [],
+    },
+    seasons: {
+      type: [String],
+      default: [],
+    },
+    useCases: {
+      type: [String],
+      default: [],
+    },
   },
   {
     timestamps: true,

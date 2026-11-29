@@ -24,7 +24,9 @@ class ProductInput(BaseModel):
     rating: float = 0
     stock: int = 0
     tags: list[str] = Field(default_factory=list)
-
+    colors: list[str] = Field(default_factory=list)
+    seasons: list[str] = Field(default_factory=list)
+    useCases: list[str] = Field(default_factory=list)
 
 class InteractionInput(BaseModel):
     productId: str
@@ -37,6 +39,11 @@ class RecommendationRequest(BaseModel):
     interactions: list[InteractionInput] = Field(default_factory=list)
     limit: int = Field(default=8, ge=1, le=20)
 
+class SemanticSearchRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=200)
+    products: list[ProductInput]
+    category: str | None = None
+    limit: int = Field(default=24, ge=1, le=50)
 
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for",
@@ -272,3 +279,276 @@ def get_recommendations(request: RecommendationRequest):
         "success": True,
         **result,
     }
+
+CATEGORY_ALIASES = {
+    "fashion": ["clothing", "clothes", "apparel", "outfits"],
+    "electronics": ["technology", "tech", "gadgets", "devices"],
+    "home & living": [
+        "home decor", "home goods", "household", "furniture"
+    ],
+    "beauty": ["skincare", "cosmetics", "makeup", "personal care"],
+    "accessories": ["bags", "wallets", "fashion accessories"],
+}
+
+SEARCH_SYNONYMS = {
+    "shirt": ["tshirt", "t-shirt", "polo", "top"],
+    "tshirt": ["shirt", "t-shirt", "top"],
+    "shoes": ["sneakers", "trainers", "footwear"],
+    "sneakers": ["shoes", "trainers", "footwear"],
+    "sofa": ["couch", "living room"],
+    "couch": ["sofa", "living room"],
+    "bag": ["backpack", "handbag", "tote"],
+    "backpack": ["bag", "travel"],
+    "earphones": ["earbuds", "headphones"],
+    "earbuds": ["earphones", "headphones"],
+    "headphones": ["earphones", "earbuds"],
+    "phone": ["mobile", "smartphone"],
+    "mobile": ["phone", "smartphone"],
+    "jogging": ["running", "fitness", "sports"],
+    "workout": ["fitness", "exercise", "sports"],
+    "warm": ["winter", "cold weather"],
+    "lightweight": ["summer", "breathable"],
+}
+
+COLOR_WORDS = {
+    "black", "white", "blue", "navy", "red", "green",
+    "yellow", "pink", "purple", "brown", "beige",
+    "gray", "grey", "orange",
+}
+
+SEASON_WORDS = {
+    "spring", "summer", "autumn", "fall", "winter",
+}
+
+SEARCH_STOP_WORDS = {
+    "a", "an", "and", "are", "for", "i", "in", "is",
+    "it", "looking", "me", "of", "on", "please", "the",
+    "to", "want", "with", "under", "below", "less",
+    "than", "maximum", "max", "up", "within", "price",
+    "budget", "cost", "that", "which", "suitable",
+}
+
+
+def extract_search_intent(query: str):
+    normalized = query.lower()
+    max_price = None
+
+    price_match = re.search(
+        r"(?:under|below|less than|maximum|max|up to|within|budget)"
+        r"\s*(?:\$|usd)?\s*([\d,]+(?:\.\d+)?)",
+        normalized,
+    )
+
+    if price_match:
+        max_price = float(price_match.group(1).replace(",", ""))
+
+    category = None
+
+    for category_name, aliases in CATEGORY_ALIASES.items():
+        candidates = [category_name, *aliases]
+
+        if any(
+            re.search(
+                r"\b" + re.escape(candidate) + r"\b",
+                normalized,
+            )
+            for candidate in candidates
+        ):
+            category = category_name
+            break
+
+    colors = [
+        color for color in COLOR_WORDS
+        if re.search(r"\b" + re.escape(color) + r"\b", normalized)
+    ]
+
+    if "grey" in colors and "gray" not in colors:
+        colors.append("gray")
+
+    if "gray" in colors and "grey" not in colors:
+        colors.append("grey")
+
+    seasons = [
+        season for season in SEASON_WORDS
+        if re.search(r"\b" + re.escape(season) + r"\b", normalized)
+    ]
+
+    if "fall" in seasons and "autumn" not in seasons:
+        seasons.append("autumn")
+
+    if "autumn" in seasons and "fall" not in seasons:
+        seasons.append("fall")
+
+    cleaned_query = re.sub(
+        r"(?:under|below|less than|maximum|max|up to|within|budget)"
+        r"\s*(?:\$|usd)?\s*[\d,]+(?:\.\d+)?",
+        " ",
+        normalized,
+    )
+
+    terms = [
+        word for word in tokenize(cleaned_query)
+        if word not in SEARCH_STOP_WORDS and not word.isdigit()
+    ]
+
+    return {
+        "terms": terms,
+        "category": category,
+        "maxPrice": max_price,
+        "colors": colors,
+        "seasons": seasons,
+    }
+
+
+def expand_search_terms(terms: list[str]):
+    expanded = set(terms)
+
+    for term in terms:
+        expanded.update(SEARCH_SYNONYMS.get(term, []))
+
+    return expanded
+
+
+def search_product_tokens(product: ProductInput):
+    content = " ".join([
+        product.name,
+        product.category,
+        product.description,
+        " ".join(product.tags),
+        " ".join(product.colors),
+        " ".join(product.seasons),
+        " ".join(product.useCases),
+    ])
+
+    return set(tokenize(content))
+
+
+def semantic_search(request: SemanticSearchRequest):
+    intent = extract_search_intent(request.query)
+
+    requested_category = (
+        request.category
+        if request.category and request.category.lower() != "all"
+        else intent["category"]
+    )
+
+    expanded_terms = expand_search_terms(intent["terms"])
+
+    searchable_products = [
+        product for product in request.products
+        if product.stock > 0
+        and (
+            not requested_category
+            or product.category.lower() == requested_category.lower()
+        )
+        and (
+            intent["maxPrice"] is None
+            or product.price <= intent["maxPrice"]
+        )
+    ]
+
+    product_vectors = build_product_vectors(searchable_products)
+
+    query_vector = normalize_vector(
+        Counter(expanded_terms)
+    )
+
+    ranked = []
+
+    for product in searchable_products:
+        product_tokens_set = search_product_tokens(product)
+
+        exact_matches = set(intent["terms"]) & product_tokens_set
+        expanded_matches = expanded_terms & product_tokens_set
+
+        color_matches = (
+            set(intent["colors"])
+            & {color.lower() for color in product.colors}
+        )
+
+        season_matches = (
+            set(intent["seasons"])
+            & {season.lower() for season in product.seasons}
+        )
+
+        if intent["colors"] and product.colors and not color_matches:
+            continue
+
+        if intent["seasons"] and product.seasons and not season_matches:
+            continue
+
+        has_facets_only = (
+            not intent["terms"]
+            and (
+                color_matches
+                or season_matches
+                or intent["maxPrice"] is not None
+                or requested_category
+            )
+        )
+
+        if not expanded_matches and not has_facets_only:
+            continue
+
+        similarity = cosine_similarity(
+            normalize_vector(product_vectors.get(product.id, {})),
+            query_vector,
+        )
+
+        exact_score = (
+            len(exact_matches) / max(len(intent["terms"]), 1)
+        )
+
+        synonym_score = (
+            len(expanded_matches) / max(len(expanded_terms), 1)
+        )
+
+        facet_score = 0
+
+        if color_matches:
+            facet_score += 0.15
+
+        if season_matches:
+            facet_score += 0.15
+
+        if requested_category:
+            facet_score += 0.10
+
+        rating_score = max(0, min(product.rating, 5)) / 5
+
+        final_score = (
+            similarity * 0.55
+            + exact_score * 0.20
+            + synonym_score * 0.10
+            + facet_score
+            + rating_score * 0.05
+        )
+
+        ranked.append({
+            "productId": product.id,
+            "score": round(final_score, 4),
+            "reason": (
+                "Matches your search preferences."
+                if color_matches or season_matches
+                else "Relevant to your search."
+            ),
+        })
+
+    ranked.sort(key=lambda item: item["score"], reverse=True)
+
+    return {
+        "success": True,
+        "mode": "semantic",
+        "appliedFilters": {
+            "category": requested_category,
+            "maxPrice": intent["maxPrice"],
+            "colors": intent["colors"],
+            "seasons": intent["seasons"],
+        },
+        "results": ranked[:request.limit],
+    }
+
+
+@app.post("/search/semantic")
+def semantic_search_endpoint(request: SemanticSearchRequest):
+    return semantic_search(request)

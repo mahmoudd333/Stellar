@@ -21,6 +21,7 @@ import {
   removeCartItem,
   mergeGuestCart,
   createOrder,
+  searchProductsSemantically,
 } from "./services/api";
 import {
   getGuestCart,
@@ -34,6 +35,7 @@ import "./App.css";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
 
   const [products, setProducts] = useState([]);
@@ -91,36 +93,46 @@ function App() {
   }, 50);
 };
 
-  useEffect(() => {
-    const controller = new AbortController();
+useEffect(() => {
+  const controller = new AbortController();
 
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        setError("");
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
+      if (submittedSearchQuery.trim()) {
+        const result = await searchProductsSemantically({
+          query: submittedSearchQuery,
+          category: activeCategory,
+          limit: 50,
+          signal: controller.signal,
+        });
+
+        setProducts(result.products);
+      } else {
         const data = await getProducts({
-          search: searchQuery,
           category: activeCategory,
           signal: controller.signal,
         });
 
         setProducts(data);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message || "Unable to load products.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
       }
-    };
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        setError(err.message || "Unable to load products.");
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  };
 
-    fetchProducts();
+  fetchProducts();
 
-    return () => controller.abort();
-  }, [searchQuery, activeCategory, reloadKey]);
+  return () => controller.abort();
+}, [submittedSearchQuery, activeCategory, reloadKey]);
 
   useEffect(() => {
     let isMounted = true;
@@ -195,12 +207,18 @@ function App() {
     loadGuestProducts();
   }, [user, authLoading]);
 
-   const handleSearchSubmit = useCallback((query) => {
+  const handleSearchSubmit = useCallback((query) => {
+  const trimmedQuery = query.trim();
+
+  setSubmittedSearchQuery(trimmedQuery);
+
+  if (trimmedQuery) {
     trackBehaviorEvent({
-    eventType: "search",
-    searchQuery: query,
+      eventType: "search",
+      searchQuery: trimmedQuery,
     });
-    }, []);
+  }
+}, []);
   
     const handleOpenProduct = async (product) => {
   setSelectedProduct(null);
@@ -414,7 +432,13 @@ const handlePlaceOrder = async (shippingAddress) => {
       <Navbar
         cartCount={cartCount}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(value) => {
+        setSearchQuery(value);
+
+         if (!value.trim()) {
+        setSubmittedSearchQuery("");
+          }
+          }}
         user={user}
         onAccountClick={() => setShowAuthModal(true)}
         onLogout={handleLogout}
@@ -476,8 +500,19 @@ const handlePlaceOrder = async (shippingAddress) => {
         <div className="products-heading">
           <div>
             <span className="section-label">OUR COLLECTION</span>
-            <h2>Explore our products</h2>
-            <p>Find something you'll love.</p>
+
+            <h2>
+  {submittedSearchQuery
+    ? `Search results for "${submittedSearchQuery}"`
+    : "Explore our products"}
+</h2>
+
+<p>
+  {submittedSearchQuery
+    ? "Products ranked according to your search preferences."
+    : "Find something you'll love."}
+</p>
+
           </div>
 
           <span className="product-count">
@@ -541,10 +576,11 @@ const handlePlaceOrder = async (shippingAddress) => {
             </p>
             <button
               className="retry-button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveCategory("All");
-              }}
+             onClick={() => {
+               setSearchQuery("");
+               setSubmittedSearchQuery("");
+               setActiveCategory("All");
+               }}
             >
               Clear filters
             </button>

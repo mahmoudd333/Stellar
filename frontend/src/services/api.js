@@ -279,4 +279,36 @@ export async function getRecommendations({ limit = 8, signal } = {}) {
   return data;
 }
 
+export async function searchProductsSemantically({
+  query,
+  category = "All",
+  limit = 24,
+  signal,
+}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/search/semantic`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      query,
+      category,
+      limit,
+    }),
+    signal,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Semantic search failed.");
+  }
+
+  return data;
+}
+
 

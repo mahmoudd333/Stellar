@@ -49,7 +49,8 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=700",
     "stock": 32,
-    "tags": ["mouse", "computer", "wireless", "office"]
+    "tags": ["mouse", "computer", "wireless", "office"],
+    "colors": ["White"]
   },
   {
     "name": "UltraWide 4K Monitor",
@@ -111,7 +112,8 @@
     "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
     "badge": "Popular",
     "stock": 30,
-    "tags": ["shoes", "sneakers", "running", "sports", "walking"]
+    "tags": ["shoes", "sneakers", "running", "sports", "walking"],
+    "colors": ["Red"]
   },
   {
     "name": "Modern Sunglasses",
@@ -133,7 +135,9 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",
     "stock": 22,
-    "tags": ["hoodie", "cotton", "casual", "clothing"]
+    "tags": ["hoodie", "cotton", "casual", "clothing"],
+    "colors": ["Grey"],
+    "seasons": ["Winter"]
   },
   {
     "name": "Denim Everyday Jacket",
@@ -153,7 +157,9 @@
     "rating": 4.4,
     "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",
     "stock": 50,
-    "tags": ["t-shirt", "shirt", "cotton", "basic", "clothing"]
+    "tags": ["t-shirt", "shirt", "cotton", "basic", "clothing"],
+    "colors": ["White"],
+    "seasons": ["Summer"]
   },
   {
     "name": "Classic Slim Fit Jeans",
@@ -161,7 +167,7 @@
     "description": "Versatile slim-fit jeans designed for comfortable everyday wear.",
     "price": 54.99,
     "rating": 4.6,
-    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5OsO2dL7Bkmj7blEqxjai-5bNEp0xM2Xi8oJNHqKKWw&s=10",
     "stock": 24,
     "tags": ["jeans", "denim", "pants", "clothing"]
   },
@@ -181,9 +187,10 @@
     "description": "A smart-casual polo shirt suitable for workdays and weekends.",
     "price": 32.99,
     "rating": 4.3,
-    "image": "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFdvJGP8oJyZ3NnZkHCWulC4ljNzHhZXCWPUdGJEFBng&s",
     "stock": 27,
-    "tags": ["polo", "shirt", "casual", "clothing"]
+    "tags": ["polo", "shirt", "casual", "clothing"],
+    "colors": ["Beige"]
   },
   {
     "name": "Soft Knit Sweater",
@@ -193,7 +200,8 @@
     "rating": 4.8,
     "image": "https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=700",
     "stock": 13,
-    "tags": ["sweater", "knitwear", "warm", "clothing"]
+    "tags": ["sweater", "knitwear", "warm", "clothing"],
+    "colors": ["Black"]
   },
   {
     "name": "Lightweight Running Shorts",
@@ -203,7 +211,8 @@
     "rating": 4.5,
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3AKADH-7J7dy2g6bQMvnct_5rl5DPhZbO5KPG_Qrvww&s=10",
     "stock": 31,
-    "tags": ["shorts", "running", "sportswear", "fitness"]
+    "tags": ["shorts", "running", "sportswear", "fitness"],
+    "colors": ["Green"]
   },
   {
     "name": "Classic Minimal Watch",
@@ -211,7 +220,7 @@
     "description": "A timeless minimalist wristwatch for everyday outfits.",
     "price": 74.5,
     "rating": 4.7,
-    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmNeySv_rYdcaiXogX0G9l9HGU_mhXGDnyM-7TssHJsA&s=10",
     "badge": "New",
     "stock": 18,
     "tags": ["watch", "wristwatch", "accessory", "minimal"]
@@ -224,7 +233,8 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
     "stock": 22,
-    "tags": ["backpack", "bag", "travel", "accessory"]
+    "tags": ["backpack", "bag", "travel", "accessory"],
+    "colors": ["Dark Blue"]
   },
   {
     "name": "Compact Crossbody Bag",
@@ -234,7 +244,8 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700",
     "stock": 19,
-    "tags": ["bag", "crossbody", "handbag", "accessory"]
+    "tags": ["bag", "crossbody", "handbag", "accessory"],
+    "colors": ["Black"]
   },
   {
     "name": "Classic Leather Wallet",
@@ -264,7 +275,8 @@
     "rating": 4.5,
     "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700",
     "stock": 34,
-    "tags": ["cap", "hat", "casual", "accessory"]
+    "tags": ["cap", "hat", "casual", "accessory"],
+    "colors": ["White"]
   },
   {
     "name": "Travel Organizer Pouch",
@@ -284,7 +296,8 @@
     "rating": 4.7,
     "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700",
     "stock": 38,
-    "tags": ["water bottle", "reusable", "fitness", "travel"]
+    "tags": ["water bottle", "reusable", "fitness", "travel"],
+    "colors": ["Green"]
   },
   {
     "name": "Canvas Everyday Tote",
@@ -292,9 +305,10 @@
     "description": "A lightweight canvas tote bag for shopping, work and everyday essentials.",
     "price": 16.99,
     "rating": 4.4,
-    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhksHsB_0aF5iEBj7Ej6a8KP_6pMAlkYRFQVwUdDvonw&s",
     "stock": 29,
-    "tags": ["tote", "canvas", "bag", "shopping"]
+    "tags": ["tote", "canvas", "bag", "shopping"],
+    "colors": ["Orange"]
   },
   {
     "name": "Slim Card Holder",
