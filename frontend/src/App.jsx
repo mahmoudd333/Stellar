@@ -583,6 +583,38 @@ const handlePlaceOrder = async (shippingAddress) => {
     </>
   )}
 </main>
+       
+<section className="about-section" id="about">
+  <div className="about-content">
+    <span className="section-label">ABOUT STELLAR</span>
+
+    <h2>A smarter way to discover what you love.</h2>
+
+    <p>
+      Stellar brings together products from different categories
+      in one convenient shopping experience. With AI-powered
+      recommendations and intelligent search, we help you discover
+      products that match your interests and make shopping easier.
+    </p>
+
+    <div className="about-features">
+      <div>
+        <strong>01</strong>
+        <span>Discover products across multiple categories.</span>
+      </div>
+
+      <div>
+        <strong>02</strong>
+        <span>Get recommendations based on your interests.</span>
+      </div>
+
+      <div>
+        <strong>03</strong>
+        <span>Find what you need with smarter search.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
       <footer className="footer">
         <div className="footer-brand">
