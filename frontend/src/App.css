@@ -1938,3 +1938,42 @@
   }
 }
 
+.recommendations-section {
+  padding-top: 20px;
+  padding-bottom: 55px;
+}
+
+.recommendations-section .products-heading {
+  margin-bottom: 25px;
+}
+
+.recommendation-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #dce7fa;
+  border-radius: 20px;
+  color: var(--blue);
+  background: #f3f7ff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recommendation-item {
+  min-width: 0;
+}
+
+.recommendation-reason {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .recommendation-status {
+    white-space: normal;
+  }
+}
+

@@ -9,6 +9,7 @@ import { categories } from "./data/products";
 import CheckoutModal from "./components/CheckoutModal";
 import { trackBehaviorEvent } from "./services/behaviorTracking";
 import ProductDetails from "./components/ProductDetails";
+import RecommendationsSection from "./components/RecommendationsSection";
 import {
   getProducts,
   getProductById,
@@ -58,6 +59,8 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [productDetailsLoading, setProductDetailsLoading] = useState(false);
   const [productDetailsError, setProductDetailsError] = useState("");
+
+  const [recommendationRefreshKey, setRecommendationRefreshKey] = useState(0);
 
   const cartCount = useMemo(
     () => cartItems.reduce((total, item) => total + item.quantity, 0),
@@ -196,12 +199,11 @@ function App() {
 
     setSelectedProduct(detailedProduct);
 
-    // Record a view only after the customer intentionally opens
-    // the product and its details have loaded successfully.
     await trackBehaviorEvent({
       eventType: "product_view",
       productId: detailedProduct._id,
     });
+    setRecommendationRefreshKey((current) => current + 1);
   } catch (error) {
     setProductDetailsError(
       error.message || "Unable to load product details."
@@ -240,10 +242,10 @@ function App() {
       }
 
       await trackBehaviorEvent({
-  eventType: "add_to_cart",
-  productId: product._id,
+      eventType: "add_to_cart",
+      productId: product._id,
     });
-
+    setRecommendationRefreshKey((current) => current + 1);
       setCartOpen(true);
     } catch (err) {
       setCartError(err.message || "Unable to add this product.");
@@ -367,7 +369,7 @@ const handlePlaceOrder = async (shippingAddress) => {
       shippingAddress,
       paymentMethod: "cash_on_delivery",
     });
-
+    setRecommendationRefreshKey((current) => current + 1);
     setCartItems([]);
     clearGuestCart();
     setCheckoutOpen(false);
@@ -541,7 +543,14 @@ const handlePlaceOrder = async (shippingAddress) => {
           </div>
         )}
       </section>
-
+                {user && (
+        <RecommendationsSection
+          user={user}
+          onAddToCart={handleAddToCart}
+          onOpenProduct={handleOpenProduct}
+          refreshKey={recommendationRefreshKey}
+        />
+      )}
       <section className="recommendation-banner">
         <div>
           <span className="section-label">DISCOVER MORE</span>

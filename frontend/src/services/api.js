@@ -248,3 +248,35 @@ export async function sendBehaviorEvent(eventData) {
   return data;
 }
 
+export async function getRecommendations({ limit = 8, signal } = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const params = new URLSearchParams({
+    limit: String(limit),
+  });
+
+  const response = await fetch(
+    `${API_BASE_URL}/recommendations?${params.toString()}`,
+    {
+      method: "GET",
+      credentials: "include",
+      signal,
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const error = new Error(
+      data.message || "Unable to load recommendations."
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
+}
+
+

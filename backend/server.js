@@ -14,7 +14,7 @@ const authRoutes = require("./routes/authRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const behaviorRoutes = require("./routes/behaviorRoutes");
-
+const recommendationRoutes = require("./routes/recommendationRoutes");
 const app = express();
 
 const allowedOrigins = (process.env.CLIENT_ORIGINS || "")
@@ -57,6 +57,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/behavior", behaviorRoutes);
+app.use("/api/recommendations", recommendationRoutes);
 
 // 404 handler
 app.use((req, res) => {
