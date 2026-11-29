@@ -17,6 +17,7 @@ export default function Navbar({
   onAccountClick,
   onLogout,
   onCartClick,
+  onTopPicksClick,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -56,6 +57,15 @@ export default function Navbar({
           <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
           <a href="#categories" onClick={() => setMobileMenuOpen(false)}>Categories</a>
           <a href="#products" onClick={() => setMobileMenuOpen(false)}>Shop</a>
+          <button
+              className="nav-picks-link"
+              onClick={() => {
+              setMobileMenuOpen(false);
+              onTopPicksClick();
+                  }}
+                 >
+            {user ? "Top Picks for You" : "Unlock Top Picks"}
+          </button>
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
         </nav>
 

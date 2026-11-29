@@ -75,6 +75,21 @@ function App() {
       ),
     [cartItems]
   );
+  const handleTopPicksClick = () => {
+    if (!user) {
+    setShowAuthModal(true);
+    return;
+  }
+
+    setSelectedProduct(null);
+
+    setTimeout(() => {
+    document.getElementById("top-picks")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, 50);
+};
 
   useEffect(() => {
     const controller = new AbortController();
@@ -405,6 +420,7 @@ const handlePlaceOrder = async (shippingAddress) => {
         onLogout={handleLogout}
         onCartClick={() => setCartOpen(true)}
         onSearchSubmit={handleSearchSubmit}
+        onTopPicksClick={handleTopPicksClick}
       />
 
       <main>
@@ -446,7 +462,10 @@ const handlePlaceOrder = async (shippingAddress) => {
     />
   ) : (
     <>
-      <Hero />
+      <Hero
+        user={user}
+        onTopPicksClick={handleTopPicksClick}
+      />
 
       <CategorySection
         categories={categories}

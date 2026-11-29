@@ -56,7 +56,9 @@ export default function RecommendationsSection({
   if (!user) return null;
 
   return (
-    <section className="section recommendations-section">
+    <section className="section recommendations-section"
+      id="top-picks"
+    >
       <div className="products-heading">
         <div>
           <span className="section-label">
