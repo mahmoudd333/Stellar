@@ -67,7 +67,7 @@
     "description": "A compact portable charger to keep your devices powered while traveling.",
     "price": 34.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1609592424845-4f4a9b8e5c1d?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6fEINMm3WZ45f2kmUL-j2i0aD-48MUTHugUfBRAuTlA&s=10",
     "stock": 40,
     "tags": ["power bank", "charger", "portable", "mobile"]
   },
@@ -181,7 +181,7 @@
     "description": "A smart-casual polo shirt suitable for workdays and weekends.",
     "price": 32.99,
     "rating": 4.3,
-    "image": "https://images.unsplash.com/photo-1625910513413-5fc9c2a1a1a1?w=700",
+    "image": "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=700",
     "stock": 27,
     "tags": ["polo", "shirt", "casual", "clothing"]
   },
@@ -201,7 +201,7 @@
     "description": "Breathable athletic shorts designed for running and everyday exercise.",
     "price": 27.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3AKADH-7J7dy2g6bQMvnct_5rl5DPhZbO5KPG_Qrvww&s=10",
     "stock": 31,
     "tags": ["shorts", "running", "sportswear", "fitness"]
   },
@@ -252,7 +252,7 @@
     "description": "A versatile belt designed to complement both casual and smart outfits.",
     "price": 24.99,
     "rating": 4.4,
-    "image": "https://images.unsplash.com/photo-1624222247344-550fb8d4e6b8?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs8_WiEHDZlQ9D0BSXmpg337bMTdFKDcW4e0kQpgnYTQ&s=10",
     "stock": 21,
     "tags": ["belt", "leather", "fashion", "accessory"]
   },
@@ -272,7 +272,7 @@
     "description": "A compact organizer pouch for keeping travel essentials neatly arranged.",
     "price": 22.99,
     "rating": 4.3,
-    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4zwOIbCKLcpkZK-NLcHy3lsbeZscSbGjDA1zym1goCQ&s=10",
     "stock": 17,
     "tags": ["travel", "organizer", "pouch", "accessory"]
   },
@@ -302,7 +302,7 @@
     "description": "A compact card holder designed to keep your essential cards organized.",
     "price": 14.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLkm4HUEJfqkUMQlx5-Cmel4_VNmL_tSNIbdXDkjSkLA&s=10",
     "stock": 25,
     "tags": ["card holder", "wallet", "minimal", "accessory"]
   },
@@ -322,7 +322,7 @@
     "description": "A compact coffee maker for preparing your favorite coffee at home.",
     "price": 89.99,
     "rating": 4.6,
-    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfOdgRc1c1S4nduOXm7YzvPRsMBFBAnvtqPEfdLKtQ7Q&s=10",
     "stock": 11,
     "tags": ["coffee", "coffee maker", "kitchen", "appliance"]
   },
@@ -332,7 +332,7 @@
     "description": "A set of soft decorative cushions to refresh your sofa or bedroom.",
     "price": 26.99,
     "rating": 4.4,
-    "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZN5f6C9bYPR8L5dHTECnLW1viMj1Fimg3FO_4V21T2g&s=10",
     "stock": 20,
     "tags": ["cushion", "pillow", "decor", "living room"]
   },
@@ -362,7 +362,7 @@
     "description": "A practical desk organizer for keeping stationery and work essentials tidy.",
     "price": 19.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr5Fix0DXlJv_WlffGlMU8GStvG0KZVDaoU62bFD3Rig&s=10",
     "stock": 18,
     "tags": ["desk", "organizer", "office", "wood"]
   },
@@ -392,7 +392,7 @@
     "description": "A woven basket for organizing blankets, accessories and household items.",
     "price": 28.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0ncV1kyZeOJgqvxF_u76EJOrw1ooL-GuwDAr-h77EeQ&s=10",
     "stock": 16,
     "tags": ["basket", "storage", "organization", "home"]
   },
@@ -413,7 +413,7 @@
     "price": 42,
     "oldPrice": 55,
     "rating": 4.8,
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpLh5jjtrkwpafClL6p6ZbjS_7i4Y_W2Vnjujsv6tzNA&s=10",
     "badge": "Sale",
     "stock": 40,
     "tags": ["skincare", "beauty", "self-care", "cosmetics"]
@@ -464,7 +464,7 @@
     "description": "A practical hair dryer with a comfortable design for everyday styling.",
     "price": 49.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWzz49UvQSTAQaXt3mwv8JSD525w5bkWNqOfYgEWHAVg&s=10",
     "stock": 10,
     "tags": ["hair dryer", "hair", "styling", "beauty"]
   },
@@ -474,7 +474,7 @@
     "description": "A versatile makeup brush set for everyday beauty and makeup routines.",
     "price": 22.99,
     "rating": 4.6,
-    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTzgG2V2_op5d0uR7Nyxi_9dUUOY2rtDZV54NDG4E34Q&s",
     "stock": 21,
     "tags": ["makeup", "brushes", "cosmetics", "beauty"]
   },
@@ -484,7 +484,7 @@
     "description": "A nourishing lip balm for keeping lips soft and comfortable throughout the day.",
     "price": 6.99,
     "rating": 4.4,
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc9HSHG5wpHAgmZ4EYo5_BUH4lzBZiuWQWu0kyB_clHA&s=10",
     "stock": 45,
     "tags": ["lip balm", "lips", "beauty", "care"]
   },
@@ -494,7 +494,7 @@
     "description": "A moisturizing body lotion for a comfortable everyday self-care routine.",
     "price": 13.99,
     "rating": 4.5,
-    "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700",
+    "image": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=700",
     "stock": 29,
     "tags": ["body lotion", "body care", "moisturizer", "beauty"]
   },
@@ -504,7 +504,7 @@
     "description": "A convenient haircare collection for keeping your everyday routine simple.",
     "price": 31.99,
     "rating": 4.6,
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=700",
     "stock": 17,
     "tags": ["haircare", "hair", "shampoo", "beauty"]
   }
