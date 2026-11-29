@@ -2113,4 +2113,20 @@
   }
 }
 
+.nav-links .nav-admin-link {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #edf4ff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-links .nav-admin-link:hover {
+  background: #e1ecff;
+}
+
 

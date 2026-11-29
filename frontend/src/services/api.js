@@ -311,4 +311,40 @@ export async function searchProductsSemantically({
   return data;
 }
 
+export async function getAdminAnalytics({
+  days = 30,
+  signal,
+} = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("The API base URL is not configured.");
+  }
+
+  const params = new URLSearchParams({
+    days: String(days),
+  });
+
+  const response = await fetch(
+    `${API_BASE_URL}/admin/analytics?${params.toString()}`,
+    {
+      method: "GET",
+      credentials: "include",
+      signal,
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const error = new Error(
+      data.message || "Unable to retrieve admin analytics."
+    );
+
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
+}
+
+
 

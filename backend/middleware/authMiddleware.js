@@ -15,7 +15,7 @@ async function protect(req, res, next) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const user = await User.findById(decoded.sub).select(
-      "_id name email"
+      "_id name email role"
     );
 
     if (!user) {
@@ -26,7 +26,6 @@ async function protect(req, res, next) {
     }
 
     req.user = user;
-
     next();
   } catch (error) {
     if (
@@ -54,7 +53,7 @@ async function optionalProtect(req, res, next) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const user = await User.findById(decoded.sub).select(
-      "_id name email"
+      "_id name email role"
     );
 
     if (user) {
@@ -63,9 +62,23 @@ async function optionalProtect(req, res, next) {
 
     return next();
   } catch (error) {
-    // Invalid or expired tokens do not prevent guest browsing.
     return next();
   }
 }
 
-module.exports = { protect, optionalProtect };
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Administrator access required.",
+    });
+  }
+
+  next();
+}
+
+module.exports = {
+  protect,
+  optionalProtect,
+  requireAdmin,
+};

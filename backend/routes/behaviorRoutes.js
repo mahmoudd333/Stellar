@@ -17,12 +17,15 @@ router.post("/", async (req, res, next) => {
       sessionId,
       productId,
       searchQuery,
+      recommendationMode,
     } = req.body;
 
     const allowedEvents = [
       "product_view",
       "search",
       "add_to_cart",
+      "recommendation_impression",
+      "recommendation_click",
     ];
 
     if (!allowedEvents.includes(eventType)) {
@@ -39,6 +42,28 @@ router.post("/", async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: "Invalid session identifier.",
+      });
+    }
+
+    const isRecommendationEvent = [
+      "recommendation_impression",
+      "recommendation_click",
+    ].includes(eventType);
+
+    if (isRecommendationEvent && !req.user) {
+      return res.status(401).json({
+        success: false,
+        message: "Sign in to record recommendation activity.",
+      });
+    }
+
+    if (
+      isRecommendationEvent &&
+      !["personalized", "popular"].includes(recommendationMode)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid recommendation mode.",
       });
     }
 
@@ -85,6 +110,9 @@ router.post("/", async (req, res, next) => {
       sessionId,
       product: product?._id || null,
       searchQuery: cleanSearchQuery,
+      recommendationMode: isRecommendationEvent
+        ? recommendationMode
+        : null,
     });
 
     return res.status(201).json({

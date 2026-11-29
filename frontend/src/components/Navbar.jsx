@@ -18,6 +18,7 @@ export default function Navbar({
   onLogout,
   onCartClick,
   onTopPicksClick,
+  onAdminClick,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -66,6 +67,19 @@ export default function Navbar({
                  >
             {user ? "Top Picks for You" : "Unlock Top Picks"}
           </button>
+
+            {user?.role === "admin" && (
+          <button
+            className="nav-admin-link"
+             onClick={() => {
+             setMobileMenuOpen(false);
+             onAdminClick();
+             }}
+           >
+                 Admin Analytics
+          </button>
+
+           )}
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
         </nav>
 

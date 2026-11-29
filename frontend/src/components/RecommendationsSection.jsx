@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import { getRecommendations } from "../services/api";
+import { trackBehaviorEvent } from "../services/behaviorTracking";
 
 export default function RecommendationsSection({
   user,
@@ -53,18 +54,48 @@ export default function RecommendationsSection({
     return () => controller.abort();
   }, [user?._id, refreshKey, retryKey]);
 
+  useEffect(() => {
+    if (!user || !recommendations.length || loading) return;
+
+    recommendations.forEach((product) => {
+      trackBehaviorEvent({
+        eventType: "recommendation_impression",
+        productId: product._id,
+        recommendationMode: mode,
+      });
+    });
+  }, [recommendations, mode, user?._id, loading]);
+
   if (!user) return null;
 
+  const handleRecommendedOpen = (product) => {
+    trackBehaviorEvent({
+      eventType: "recommendation_click",
+      productId: product._id,
+      recommendationMode: mode,
+    });
+
+    onOpenProduct(product);
+  };
+
+  const handleRecommendedAdd = (product) => {
+    trackBehaviorEvent({
+      eventType: "recommendation_click",
+      productId: product._id,
+      recommendationMode: mode,
+    });
+
+    onAddToCart(product);
+  };
+
   return (
-    <section className="section recommendations-section"
+    <section
+      className="section recommendations-section"
       id="top-picks"
     >
       <div className="products-heading">
         <div>
-          <span className="section-label">
-            STELLAR AI
-          </span>
-
+          <span className="section-label">STELLAR AI</span>
           <h2>Picked for you</h2>
 
           <p>
@@ -102,21 +133,22 @@ export default function RecommendationsSection({
         </div>
       ) : (
         <div className="product-grid">
-  {recommendations.map((product) => (
-    <div className="recommendation-item" key={product._id}>
-      <ProductCard
-        product={product}
-        onAddToCart={onAddToCart}
-        onOpen={onOpenProduct}
-      />
-      {product.recommendationReason && (
-        <p className="recommendation-reason">
-          {product.recommendationReason}
-        </p>
-      )}
-    </div>
-  ))}
-</div> 
+          {recommendations.map((product) => (
+            <div className="recommendation-item" key={product._id}>
+              <ProductCard
+                product={product}
+                onAddToCart={handleRecommendedAdd}
+                onOpen={handleRecommendedOpen}
+              />
+
+              {product.recommendationReason && (
+                <p className="recommendation-reason">
+                  {product.recommendationReason}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
       )}
     </section>
   );

@@ -10,6 +10,7 @@ import CheckoutModal from "./components/CheckoutModal";
 import { trackBehaviorEvent } from "./services/behaviorTracking";
 import ProductDetails from "./components/ProductDetails";
 import RecommendationsSection from "./components/RecommendationsSection";
+import AdminDashboard from "./components/AdminDashboard";
 import {
   getProducts,
   getProductById,
@@ -63,6 +64,8 @@ function App() {
   const [productDetailsError, setProductDetailsError] = useState("");
 
   const [recommendationRefreshKey, setRecommendationRefreshKey] = useState(0);
+
+  const [showAdminDashboard, setShowAdminDashboard] = useState(false);
 
   const cartCount = useMemo(
     () => cartItems.reduce((total, item) => total + item.quantity, 0),
@@ -371,6 +374,7 @@ useEffect(() => {
       setCartItems([]);
       clearGuestCart();
       setCartOpen(false);
+      setShowAdminDashboard(false);
     } catch (err) {
       console.error("Logout failed:", err);
     }
@@ -445,8 +449,13 @@ const handlePlaceOrder = async (shippingAddress) => {
         onCartClick={() => setCartOpen(true)}
         onSearchSubmit={handleSearchSubmit}
         onTopPicksClick={handleTopPicksClick}
+        onAdminClick={() => setShowAdminDashboard(true)}
       />
-
+          {showAdminDashboard && user?.role === "admin" ? (
+  <AdminDashboard
+    onBack={() => setShowAdminDashboard(false)}
+  />
+) : (
       <main>
   {productDetailsLoading ? (
     <div className="products-message">
@@ -619,7 +628,7 @@ const handlePlaceOrder = async (shippingAddress) => {
     </>
   )}
 </main>
-       
+      )} 
 <section className="about-section" id="about">
   <div className="about-content">
     <span className="section-label">ABOUT STELLAR</span>

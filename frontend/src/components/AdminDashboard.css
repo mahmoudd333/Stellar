@@ -1,0 +1,246 @@
+.admin-dashboard {
+  max-width: 1440px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 55px 32px 80px;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.admin-dashboard-header h1 {
+  margin: 10px 0;
+  color: var(--navy);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 3vw, 38px);
+  letter-spacing: -1px;
+}
+
+.admin-dashboard-header p {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.admin-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.analytics-period {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 155px;
+}
+
+.analytics-period label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.analytics-period select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.analytics-period-note {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.analytics-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.analytics-metric {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(20, 42, 75, 0.035);
+}
+
+.analytics-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.analytics-metric-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf4ff;
+  color: var(--blue);
+}
+
+.analytics-metric > strong {
+  display: block;
+  margin-top: 20px;
+  color: var(--navy);
+  font-family: "Manrope", sans-serif;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+.analytics-metric > p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.analytics-panel {
+  margin-top: 25px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+.analytics-panel-heading {
+  padding: 23px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.analytics-panel-heading h2 {
+  color: var(--navy);
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+}
+
+.analytics-panel-heading p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.analytics-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.analytics-table th,
+.analytics-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+}
+
+.analytics-table th {
+  background: #f8fafd;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.analytics-table td {
+  color: var(--navy);
+}
+
+.analytics-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.analytics-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+
+.analytics-product img {
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.analytics-product strong {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.analytics-empty {
+  padding: 35px 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .analytics-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-dashboard {
+    padding: 35px 18px 60px;
+  }
+
+  .admin-dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .analytics-period {
+    max-width: 220px;
+  }
+
+  .analytics-metrics-grid {
+    gap: 12px;
+  }
+
+  .analytics-metric {
+    padding: 16px;
+  }
+
+  .analytics-metric > strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .analytics-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
