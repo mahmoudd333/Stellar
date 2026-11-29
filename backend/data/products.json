@@ -1,0 +1,511 @@
+[
+  {
+    "name": "Studio Wireless Headphones",
+    "category": "Electronics",
+    "description": "Wireless headphones designed for immersive everyday listening and comfortable wear.",
+    "price": 89.99,
+    "oldPrice": 119.99,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
+    "badge": "Best Seller",
+    "stock": 25,
+    "tags": ["headphones", "wireless", "audio", "music", "technology"]
+  },
+  {
+    "name": "Compact Digital Camera",
+    "category": "Electronics",
+    "description": "A compact camera for capturing travel, lifestyle and everyday moments.",
+    "price": 249,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700",
+    "stock": 10,
+    "tags": ["camera", "photography", "digital", "travel"]
+  },
+  {
+    "name": "Smart Home Speaker",
+    "category": "Electronics",
+    "description": "A compact smart speaker with clear sound for music and everyday use.",
+    "price": 69.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=700",
+    "stock": 20,
+    "tags": ["speaker", "smart home", "audio", "wireless"]
+  },
+  {
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "description": "A responsive mechanical keyboard designed for comfortable typing and productivity.",
+    "price": 79.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1595225476474-87563907a212?w=700",
+    "stock": 16,
+    "tags": ["keyboard", "computer", "gaming", "office", "technology"]
+  },
+  {
+    "name": "Wireless Computer Mouse",
+    "category": "Electronics",
+    "description": "An ergonomic wireless mouse for work, study and everyday computing.",
+    "price": 29.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=700",
+    "stock": 32,
+    "tags": ["mouse", "computer", "wireless", "office"]
+  },
+  {
+    "name": "UltraWide 4K Monitor",
+    "category": "Electronics",
+    "description": "A high-resolution monitor for productivity, entertainment and creative work.",
+    "price": 329.99,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=700",
+    "stock": 8,
+    "tags": ["monitor", "computer", "display", "4k", "office"]
+  },
+  {
+    "name": "Portable Power Bank",
+    "category": "Electronics",
+    "description": "A compact portable charger to keep your devices powered while traveling.",
+    "price": 34.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1609592424845-4f4a9b8e5c1d?w=700",
+    "stock": 40,
+    "tags": ["power bank", "charger", "portable", "mobile"]
+  },
+  {
+    "name": "Everyday Tablet",
+    "category": "Electronics",
+    "description": "A versatile tablet for browsing, reading, streaming and everyday tasks.",
+    "price": 219.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=700",
+    "stock": 12,
+    "tags": ["tablet", "technology", "portable", "device"]
+  },
+  {
+    "name": "Wireless Earbuds",
+    "category": "Electronics",
+    "description": "Lightweight wireless earbuds for music, calls and listening on the go.",
+    "price": 59.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=700",
+    "stock": 28,
+    "tags": ["earbuds", "wireless", "audio", "music"]
+  },
+  {
+    "name": "Wireless Gaming Controller",
+    "category": "Electronics",
+    "description": "A comfortable wireless controller for casual and competitive gaming.",
+    "price": 49.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700",
+    "stock": 14,
+    "tags": ["gaming", "controller", "wireless", "games"]
+  },
+  {
+    "name": "Everyday Running Sneakers",
+    "category": "Fashion",
+    "description": "Comfortable sneakers suitable for walking, running and everyday use.",
+    "price": 64.99,
+    "oldPrice": 79.99,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
+    "badge": "Popular",
+    "stock": 30,
+    "tags": ["shoes", "sneakers", "running", "sports", "walking"]
+  },
+  {
+    "name": "Modern Sunglasses",
+    "category": "Fashion",
+    "description": "Modern sunglasses designed to complement casual everyday outfits.",
+    "price": 35,
+    "oldPrice": 45,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700",
+    "badge": "Sale",
+    "stock": 35,
+    "tags": ["sunglasses", "eyewear", "fashion", "accessory"]
+  },
+  {
+    "name": "Classic Cotton Hoodie",
+    "category": "Fashion",
+    "description": "A soft cotton hoodie with a relaxed fit for comfortable everyday styling.",
+    "price": 44.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",
+    "stock": 22,
+    "tags": ["hoodie", "cotton", "casual", "clothing"]
+  },
+  {
+    "name": "Denim Everyday Jacket",
+    "category": "Fashion",
+    "description": "A versatile denim jacket that works well with casual everyday outfits.",
+    "price": 69.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=700",
+    "stock": 15,
+    "tags": ["jacket", "denim", "clothing", "casual"]
+  },
+  {
+    "name": "Essential White T-Shirt",
+    "category": "Fashion",
+    "description": "A comfortable everyday cotton t-shirt with a clean, timeless design.",
+    "price": 19.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",
+    "stock": 50,
+    "tags": ["t-shirt", "shirt", "cotton", "basic", "clothing"]
+  },
+  {
+    "name": "Classic Slim Fit Jeans",
+    "category": "Fashion",
+    "description": "Versatile slim-fit jeans designed for comfortable everyday wear.",
+    "price": 54.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=700",
+    "stock": 24,
+    "tags": ["jeans", "denim", "pants", "clothing"]
+  },
+  {
+    "name": "Casual Summer Dress",
+    "category": "Fashion",
+    "description": "A lightweight casual dress suitable for warm days and relaxed occasions.",
+    "price": 49.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700",
+    "stock": 18,
+    "tags": ["dress", "summer", "casual", "clothing"]
+  },
+  {
+    "name": "Classic Everyday Polo",
+    "category": "Fashion",
+    "description": "A smart-casual polo shirt suitable for workdays and weekends.",
+    "price": 32.99,
+    "rating": 4.3,
+    "image": "https://images.unsplash.com/photo-1625910513413-5fc9c2a1a1a1?w=700",
+    "stock": 27,
+    "tags": ["polo", "shirt", "casual", "clothing"]
+  },
+  {
+    "name": "Soft Knit Sweater",
+    "category": "Fashion",
+    "description": "A comfortable knit sweater for layering during cooler days.",
+    "price": 59.99,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=700",
+    "stock": 13,
+    "tags": ["sweater", "knitwear", "warm", "clothing"]
+  },
+  {
+    "name": "Lightweight Running Shorts",
+    "category": "Fashion",
+    "description": "Breathable athletic shorts designed for running and everyday exercise.",
+    "price": 27.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=700",
+    "stock": 31,
+    "tags": ["shorts", "running", "sportswear", "fitness"]
+  },
+  {
+    "name": "Classic Minimal Watch",
+    "category": "Accessories",
+    "description": "A timeless minimalist wristwatch for everyday outfits.",
+    "price": 74.5,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
+    "badge": "New",
+    "stock": 18,
+    "tags": ["watch", "wristwatch", "accessory", "minimal"]
+  },
+  {
+    "name": "Everyday Backpack",
+    "category": "Accessories",
+    "description": "A versatile backpack for commuting, school and everyday essentials.",
+    "price": 54.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
+    "stock": 22,
+    "tags": ["backpack", "bag", "travel", "accessory"]
+  },
+  {
+    "name": "Compact Crossbody Bag",
+    "category": "Accessories",
+    "description": "A practical crossbody bag for carrying daily essentials on the go.",
+    "price": 39.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700",
+    "stock": 19,
+    "tags": ["bag", "crossbody", "handbag", "accessory"]
+  },
+  {
+    "name": "Classic Leather Wallet",
+    "category": "Accessories",
+    "description": "A slim everyday wallet with a timeless and practical design.",
+    "price": 29.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700",
+    "stock": 26,
+    "tags": ["wallet", "leather", "accessory", "everyday"]
+  },
+  {
+    "name": "Everyday Leather Belt",
+    "category": "Accessories",
+    "description": "A versatile belt designed to complement both casual and smart outfits.",
+    "price": 24.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1624222247344-550fb8d4e6b8?w=700",
+    "stock": 21,
+    "tags": ["belt", "leather", "fashion", "accessory"]
+  },
+  {
+    "name": "Classic Baseball Cap",
+    "category": "Accessories",
+    "description": "A comfortable adjustable cap for casual outfits and outdoor activities.",
+    "price": 18.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700",
+    "stock": 34,
+    "tags": ["cap", "hat", "casual", "accessory"]
+  },
+  {
+    "name": "Travel Organizer Pouch",
+    "category": "Accessories",
+    "description": "A compact organizer pouch for keeping travel essentials neatly arranged.",
+    "price": 22.99,
+    "rating": 4.3,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",
+    "stock": 17,
+    "tags": ["travel", "organizer", "pouch", "accessory"]
+  },
+  {
+    "name": "Insulated Water Bottle",
+    "category": "Accessories",
+    "description": "A reusable insulated bottle for keeping drinks at your preferred temperature.",
+    "price": 21.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700",
+    "stock": 38,
+    "tags": ["water bottle", "reusable", "fitness", "travel"]
+  },
+  {
+    "name": "Canvas Everyday Tote",
+    "category": "Accessories",
+    "description": "A lightweight canvas tote bag for shopping, work and everyday essentials.",
+    "price": 16.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700",
+    "stock": 29,
+    "tags": ["tote", "canvas", "bag", "shopping"]
+  },
+  {
+    "name": "Slim Card Holder",
+    "category": "Accessories",
+    "description": "A compact card holder designed to keep your essential cards organized.",
+    "price": 14.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700",
+    "stock": 25,
+    "tags": ["card holder", "wallet", "minimal", "accessory"]
+  },
+  {
+    "name": "Modern Table Lamp",
+    "category": "Home & Living",
+    "description": "A contemporary lamp for adding warm lighting to your living space.",
+    "price": 58,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700",
+    "stock": 15,
+    "tags": ["lamp", "lighting", "home", "decor"]
+  },
+  {
+    "name": "Compact Coffee Maker",
+    "category": "Home & Living",
+    "description": "A compact coffee maker for preparing your favorite coffee at home.",
+    "price": 89.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700",
+    "stock": 11,
+    "tags": ["coffee", "coffee maker", "kitchen", "appliance"]
+  },
+  {
+    "name": "Decorative Cushion Set",
+    "category": "Home & Living",
+    "description": "A set of soft decorative cushions to refresh your sofa or bedroom.",
+    "price": 26.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=700",
+    "stock": 20,
+    "tags": ["cushion", "pillow", "decor", "living room"]
+  },
+  {
+    "name": "Minimal Ceramic Vase",
+    "category": "Home & Living",
+    "description": "A simple ceramic vase that adds a clean decorative touch to any room.",
+    "price": 23.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=700",
+    "stock": 14,
+    "tags": ["vase", "ceramic", "decor", "home"]
+  },
+  {
+    "name": "Comfort Bedding Set",
+    "category": "Home & Living",
+    "description": "A soft bedding set designed to make your bedroom more comfortable.",
+    "price": 79.99,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700",
+    "stock": 9,
+    "tags": ["bedding", "bedroom", "sheets", "home"]
+  },
+  {
+    "name": "Wooden Desk Organizer",
+    "category": "Home & Living",
+    "description": "A practical desk organizer for keeping stationery and work essentials tidy.",
+    "price": 19.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700",
+    "stock": 18,
+    "tags": ["desk", "organizer", "office", "wood"]
+  },
+  {
+    "name": "Minimal Wall Clock",
+    "category": "Home & Living",
+    "description": "A clean and modern wall clock for living rooms, offices or bedrooms.",
+    "price": 34.99,
+    "rating": 4.3,
+    "image": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=700",
+    "stock": 12,
+    "tags": ["clock", "wall decor", "home", "minimal"]
+  },
+  {
+    "name": "Soft Area Rug",
+    "category": "Home & Living",
+    "description": "A soft area rug that adds warmth and comfort to your living space.",
+    "price": 69.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1600166898405-da9535204843?w=700",
+    "stock": 7,
+    "tags": ["rug", "carpet", "living room", "home"]
+  },
+  {
+    "name": "Woven Storage Basket",
+    "category": "Home & Living",
+    "description": "A woven basket for organizing blankets, accessories and household items.",
+    "price": 28.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=700",
+    "stock": 16,
+    "tags": ["basket", "storage", "organization", "home"]
+  },
+  {
+    "name": "Cozy Throw Blanket",
+    "category": "Home & Living",
+    "description": "A soft throw blanket for relaxing on the sofa or adding warmth to a bed.",
+    "price": 39.99,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1600369671236-e74521d4b6ad?w=700",
+    "stock": 23,
+    "tags": ["blanket", "throw", "bedroom", "comfort"]
+  },
+  {
+    "name": "Premium Skincare Set",
+    "category": "Beauty",
+    "description": "A skincare collection for a simple everyday beauty routine.",
+    "price": 42,
+    "oldPrice": 55,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "badge": "Sale",
+    "stock": 40,
+    "tags": ["skincare", "beauty", "self-care", "cosmetics"]
+  },
+  {
+    "name": "Vitamin C Face Serum",
+    "category": "Beauty",
+    "description": "A lightweight vitamin C serum for a refreshing daily skincare routine.",
+    "price": 24.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700",
+    "stock": 25,
+    "tags": ["serum", "vitamin c", "skincare", "face"]
+  },
+  {
+    "name": "Daily Face Moisturizer",
+    "category": "Beauty",
+    "description": "A daily moisturizer designed to leave skin feeling soft and hydrated.",
+    "price": 19.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700",
+    "stock": 33,
+    "tags": ["moisturizer", "skincare", "hydration", "face"]
+  },
+  {
+    "name": "Gentle Facial Cleanser",
+    "category": "Beauty",
+    "description": "A gentle facial cleanser for a simple morning and evening skincare routine.",
+    "price": 15.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700",
+    "stock": 30,
+    "tags": ["cleanser", "face wash", "skincare", "beauty"]
+  },
+  {
+    "name": "Daily Sunscreen Lotion",
+    "category": "Beauty",
+    "description": "A lightweight sunscreen lotion for everyday sun protection.",
+    "price": 17.99,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=700",
+    "stock": 27,
+    "tags": ["sunscreen", "sun protection", "skincare"]
+  },
+  {
+    "name": "Professional Hair Dryer",
+    "category": "Beauty",
+    "description": "A practical hair dryer with a comfortable design for everyday styling.",
+    "price": 49.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=700",
+    "stock": 10,
+    "tags": ["hair dryer", "hair", "styling", "beauty"]
+  },
+  {
+    "name": "Makeup Brush Set",
+    "category": "Beauty",
+    "description": "A versatile makeup brush set for everyday beauty and makeup routines.",
+    "price": 22.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700",
+    "stock": 21,
+    "tags": ["makeup", "brushes", "cosmetics", "beauty"]
+  },
+  {
+    "name": "Nourishing Lip Balm",
+    "category": "Beauty",
+    "description": "A nourishing lip balm for keeping lips soft and comfortable throughout the day.",
+    "price": 6.99,
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "stock": 45,
+    "tags": ["lip balm", "lips", "beauty", "care"]
+  },
+  {
+    "name": "Daily Body Lotion",
+    "category": "Beauty",
+    "description": "A moisturizing body lotion for a comfortable everyday self-care routine.",
+    "price": 13.99,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700",
+    "stock": 29,
+    "tags": ["body lotion", "body care", "moisturizer", "beauty"]
+  },
+  {
+    "name": "Complete Haircare Set",
+    "category": "Beauty",
+    "description": "A convenient haircare collection for keeping your everyday routine simple.",
+    "price": 31.99,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
+    "stock": 17,
+    "tags": ["haircare", "hair", "shampoo", "beauty"]
+  }
+]
