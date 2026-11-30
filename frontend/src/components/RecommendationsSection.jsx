@@ -38,9 +38,7 @@ export default function RecommendationsSection({
         setMode(result.mode || "popular");
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError(
-            err.message || "Unable to load recommendations."
-          );
+          setError(err.message || "Unable to load recommendations.");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -53,18 +51,6 @@ export default function RecommendationsSection({
 
     return () => controller.abort();
   }, [user?._id, refreshKey, retryKey]);
-
-  useEffect(() => {
-    if (!user || !recommendations.length || loading) return;
-
-    recommendations.forEach((product) => {
-      trackBehaviorEvent({
-        eventType: "recommendation_impression",
-        productId: product._id,
-        recommendationMode: mode,
-      });
-    });
-  }, [recommendations, mode, user?._id, loading]);
 
   if (!user) return null;
 

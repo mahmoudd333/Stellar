@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  getAdminAnalytics,
-} from "../services/api";
+import { getAdminAnalytics } from "../services/api";
 import {
   ArrowLeft,
-  Eye,
   MousePointerClick,
   ShoppingCart,
   TrendingUp,
@@ -51,9 +48,7 @@ export default function AdminDashboard({ onBack }) {
         setAnalytics(data);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError(
-            err.message || "Unable to load analytics."
-          );
+          setError(err.message || "Unable to load analytics.");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -137,31 +132,24 @@ export default function AdminDashboard({ onBack }) {
 
           <div className="analytics-metrics-grid">
             <MetricCard
-              title="Recommendation impressions"
-              value={summary.impressions.toLocaleString()}
-              description="Times recommended products were displayed"
-              icon={Eye}
-            />
-
-            <MetricCard
               title="Recommendation clicks"
               value={summary.clicks.toLocaleString()}
-              description="Interactions with recommended products"
+              description="Actual interactions with recommended products"
               icon={MousePointerClick}
-            />
-
-            <MetricCard
-              title="Click-through rate"
-              value={`${summary.ctr}%`}
-              description="Clicks divided by impressions"
-              icon={TrendingUp}
             />
 
             <MetricCard
               title="Attributed purchases"
               value={summary.attributedPurchases.toLocaleString()}
-              description={`${summary.conversionRate}% of recommendation clicks`}
+              description="Purchases following a recommendation click"
               icon={ShoppingCart}
+            />
+
+            <MetricCard
+              title="Conversion rate"
+              value={`${summary.conversionRate}%`}
+              description="Attributed purchases divided by recommendation clicks"
+              icon={TrendingUp}
             />
           </div>
 
@@ -180,9 +168,7 @@ export default function AdminDashboard({ onBack }) {
                 <thead>
                   <tr>
                     <th>Recommendation type</th>
-                    <th>Impressions</th>
                     <th>Clicks</th>
-                    <th>CTR</th>
                     <th>Purchases</th>
                     <th>Conversion</th>
                   </tr>
@@ -198,9 +184,7 @@ export default function AdminDashboard({ onBack }) {
                             : "Popular"}
                         </strong>
                       </td>
-                      <td>{item.impressions.toLocaleString()}</td>
                       <td>{item.clicks.toLocaleString()}</td>
-                      <td>{item.ctr}%</td>
                       <td>{item.purchases.toLocaleString()}</td>
                       <td>{item.conversionRate}%</td>
                     </tr>
@@ -215,7 +199,7 @@ export default function AdminDashboard({ onBack }) {
               <div>
                 <h2>Top-performing products</h2>
                 <p>
-                  Products ranked by recommendation clicks.
+                  Products ranked by actual recommendation clicks.
                 </p>
               </div>
             </div>
@@ -232,9 +216,7 @@ export default function AdminDashboard({ onBack }) {
                     <tr>
                       <th>Product</th>
                       <th>Category</th>
-                      <th>Impressions</th>
                       <th>Clicks</th>
-                      <th>CTR</th>
                       <th>Purchases</th>
                     </tr>
                   </thead>
@@ -252,9 +234,7 @@ export default function AdminDashboard({ onBack }) {
                           </div>
                         </td>
                         <td>{product.category}</td>
-                        <td>{product.impressions}</td>
                         <td>{product.clicks}</td>
-                        <td>{product.ctr}%</td>
                         <td>{product.purchases}</td>
                       </tr>
                     ))}

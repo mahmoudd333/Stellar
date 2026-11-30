@@ -24,7 +24,6 @@ router.post("/", async (req, res, next) => {
       "product_view",
       "search",
       "add_to_cart",
-      "recommendation_impression",
       "recommendation_click",
     ];
 
@@ -45,10 +44,8 @@ router.post("/", async (req, res, next) => {
       });
     }
 
-    const isRecommendationEvent = [
-      "recommendation_impression",
-      "recommendation_click",
-    ].includes(eventType);
+    const isRecommendationEvent =
+      eventType === "recommendation_click";
 
     if (isRecommendationEvent && !req.user) {
       return res.status(401).json({

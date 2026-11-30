@@ -10,7 +10,6 @@ const behaviorEventSchema = new mongoose.Schema(
         "search",
         "add_to_cart",
         "purchase",
-        "recommendation_impression",
         "recommendation_click",
       ],
     },

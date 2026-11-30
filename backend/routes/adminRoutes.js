@@ -16,13 +16,8 @@ router.get("/analytics", async (req, res, next) => {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
-    const recommendationEvents = await BehaviorEvent.find({
-      eventType: {
-        $in: [
-          "recommendation_impression",
-          "recommendation_click",
-        ],
-      },
+    const clicks = await BehaviorEvent.find({
+      eventType: "recommendation_click",
       user: { $ne: null },
       createdAt: { $gte: startDate },
     })
@@ -39,14 +34,6 @@ router.get("/analytics", async (req, res, next) => {
       .select("user product createdAt")
       .lean();
 
-    const impressions = recommendationEvents.filter(
-      (event) => event.eventType === "recommendation_impression"
-    );
-
-    const clicks = recommendationEvents.filter(
-      (event) => event.eventType === "recommendation_click"
-    );
-
     const productStats = new Map();
 
     function getProductStats(event) {
@@ -60,7 +47,6 @@ router.get("/analytics", async (req, res, next) => {
           name: event.product.name,
           category: event.product.category,
           image: event.product.image,
-          impressions: 0,
           clicks: 0,
           purchases: 0,
         });
@@ -71,28 +57,14 @@ router.get("/analytics", async (req, res, next) => {
 
     const modeStats = {
       personalized: {
-        impressions: 0,
         clicks: 0,
         purchases: 0,
       },
       popular: {
-        impressions: 0,
         clicks: 0,
         purchases: 0,
       },
     };
-
-    for (const event of impressions) {
-      const mode = event.recommendationMode;
-
-      if (!modeStats[mode]) continue;
-
-      modeStats[mode].impressions += 1;
-
-      const stats = getProductStats(event);
-
-      if (stats) stats.impressions += 1;
-    }
 
     for (const event of clicks) {
       const mode = event.recommendationMode;
@@ -139,16 +111,11 @@ router.get("/analytics", async (req, res, next) => {
       if (stats) stats.purchases += 1;
     }
 
-    const totalImpressions = impressions.length;
     const totalClicks = clicks.length;
 
     const totalAttributedPurchases =
       modeStats.personalized.purchases +
       modeStats.popular.purchases;
-
-    const ctr = totalImpressions
-      ? (totalClicks / totalImpressions) * 100
-      : 0;
 
     const conversionRate = totalClicks
       ? (totalAttributedPurchases / totalClicks) * 100
@@ -158,11 +125,6 @@ router.get("/analytics", async (req, res, next) => {
       ([mode, stats]) => ({
         mode,
         ...stats,
-        ctr: stats.impressions
-          ? Number(
-              ((stats.clicks / stats.impressions) * 100).toFixed(2)
-            )
-          : 0,
         conversionRate: stats.clicks
           ? Number(
               ((stats.purchases / stats.clicks) * 100).toFixed(2)
@@ -177,25 +139,15 @@ router.get("/analytics", async (req, res, next) => {
           return b.clicks - a.clicks;
         }
 
-        return b.impressions - a.impressions;
+        return b.purchases - a.purchases;
       })
-      .slice(0, 10)
-      .map((product) => ({
-        ...product,
-        ctr: product.impressions
-          ? Number(
-              ((product.clicks / product.impressions) * 100).toFixed(2)
-            )
-          : 0,
-      }));
+      .slice(0, 10);
 
     return res.status(200).json({
       success: true,
       periodDays: days,
       summary: {
-        impressions: totalImpressions,
         clicks: totalClicks,
-        ctr: Number(ctr.toFixed(2)),
         attributedPurchases: totalAttributedPurchases,
         conversionRate: Number(conversionRate.toFixed(2)),
       },
